@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="aqGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#070B14" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#aqGrad)" stroke-width="2.5" />
+  <path
+    d="M17 44L25.5 20H30L38.5 44H34.2L32.3 38.2H23.2L21.3 44H17ZM24.4 34.4H31.1L27.75 24.3L24.4 34.4Z"
+    fill="url(#aqGrad)"
+  />
+  <path
+    d="M41.5 20C46.5 20 50 23.6 50 29.2C50 33.4 48 36.4 44.8 37.7L49.5 44H44.6L40.5 38.3C39.2 38.1 38 37.6 37 36.8L39.4 33.6C40.1 34.2 40.9 34.5 41.8 34.5C44.4 34.5 46 32.5 46 29.2C46 25.8 44.3 23.8 41.5 23.8C39.8 23.8 38.5 24.5 37.6 25.9L35.4 22.8C37 21 39.1 20 41.5 20Z"
+    fill="#F8FAFC"
+  />
+</svg>
