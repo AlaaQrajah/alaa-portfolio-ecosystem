@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { Copy, Github, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useDirection } from '../../hooks/useDirection';
 import { useProfile } from '../../hooks/usePortfolioData';
-import { pickLocalized } from '../../lib/utils';
+import { buildWhatsAppUrl, pickLocalized } from '../../lib/utils';
 import { contactFormSchema } from '../../utils/zodSchemas';
 import { messagesApi } from '../../api/messagesApi';
 import Badge from '../../components/ui/Badge';
@@ -59,7 +59,7 @@ export function ContactSection() {
     {
       label: t.contact.phoneLabel,
       value: profile?.phone || '+31616671557',
-      href: `tel:${profile?.phone || '+31616671557'}`,
+      href: buildWhatsAppUrl(profile?.phone || '+31616671557'),
       icon: Phone,
       copyable: true,
     },
@@ -102,9 +102,21 @@ export function ContactSection() {
               <Card key={item.label} hoverable className="p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                      <Icon className="h-5 w-5" />
-                    </div>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+                        aria-label={item.label}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    ) : (
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    )}
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         {item.label}

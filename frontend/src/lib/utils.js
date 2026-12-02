@@ -13,3 +13,11 @@ export function pickLocalized(value, lang = 'en') {
   if (typeof value === 'string') return value;
   return value[lang] || value.en || value.ar || '';
 }
+
+/**
+ * Converts a phone number string into a clean https://wa.me/<digits> URL.
+ */
+export function buildWhatsAppUrl(phone = '') {
+  const digits = String(phone).replace(/\D/g, '');
+  return digits ? `https://wa.me/${digits}` : '';
+}

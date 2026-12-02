@@ -1,7 +1,7 @@
 import { ArrowUp, Github, Mail, Phone } from 'lucide-react';
 import { useDirection } from '../../hooks/useDirection';
 import { useProfile } from '../../hooks/usePortfolioData';
-import { pickLocalized } from '../../lib/utils';
+import { buildWhatsAppUrl, pickLocalized } from '../../lib/utils';
 
 export function Footer() {
   const { lang, t } = useDirection();
@@ -38,8 +38,10 @@ export function Footer() {
             <Mail className="h-4 w-4" />
           </a>
           <a
-            href={`tel:${profile?.phone || '+31616671557'}`}
-            aria-label="Phone"
+            href={buildWhatsAppUrl(profile?.phone || '+31616671557')}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:border-cyan-500 hover:text-cyan-500 transition-colors"
           >
             <Phone className="h-4 w-4" />
