@@ -19,6 +19,8 @@ export function AdminLogin() {
   const setAuth = useAppStore((s) => s.setAuth);
   const navigate = useNavigate();
 
+  const isDev = import.meta.env.DEV;
+
   const {
     register,
     handleSubmit,
@@ -26,7 +28,7 @@ export function AdminLogin() {
   } = useForm({
     resolver: zodResolver(loginFormSchema),
     defaultValues: {
-      email: 'alaaqaraja2004@gmail.com',
+      email: isDev ? 'alaaqaraja2004@gmail.com' : '',
       password: '',
     },
   });
@@ -108,17 +110,19 @@ export function AdminLogin() {
             </Button>
           </form>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-600 dark:text-slate-400 space-y-1">
-            <p className="font-semibold text-slate-800 dark:text-slate-200">
-              {t.auth.demoHint}
-            </p>
-            <p dir="ltr" className="font-mono">
-              Email: alaaqaraja2004@gmail.com
-            </p>
-            <p dir="ltr" className="font-mono">
-              Pass: Admin@2026!
-            </p>
-          </div>
+          {isDev && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+              <p className="font-semibold text-slate-800 dark:text-slate-200">
+                {t.auth.demoHint}
+              </p>
+              <p dir="ltr" className="font-mono">
+                Email: alaaqaraja2004@gmail.com
+              </p>
+              <p dir="ltr" className="font-mono">
+                Pass: Admin@2026!
+              </p>
+            </div>
+          )}
         </Card>
       </div>
     </div>

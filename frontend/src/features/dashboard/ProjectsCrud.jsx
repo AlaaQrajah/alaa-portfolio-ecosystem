@@ -21,6 +21,8 @@ const emptyDefaults = {
   descriptionAr: '',
   longDescriptionEn: '',
   longDescriptionAr: '',
+  highlightsEnText: '',
+  highlightsArText: '',
   category: 'frontend',
   techStackText: 'React.js, Tailwind CSS',
   liveUrl: '',
@@ -61,6 +63,8 @@ export function ProjectsCrud() {
       descriptionAr: item.description?.ar || '',
       longDescriptionEn: item.longDescription?.en || '',
       longDescriptionAr: item.longDescription?.ar || '',
+      highlightsEnText: (item.highlights?.en || []).join('\n'),
+      highlightsArText: (item.highlights?.ar || []).join('\n'),
       category: item.category || 'frontend',
       techStackText: (item.techStack || []).join(', '),
       liveUrl: item.liveUrl || '',
@@ -78,6 +82,16 @@ export function ProjectsCrud() {
       longDescription: {
         en: values.longDescriptionEn,
         ar: values.longDescriptionAr,
+      },
+      highlights: {
+        en: (values.highlightsEnText || '')
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+        ar: (values.highlightsArText || '')
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean),
       },
       category: values.category,
       techStack: values.techStackText
@@ -239,6 +253,20 @@ export function ProjectsCrud() {
               dir="rtl"
               rows={3}
               {...register('longDescriptionAr')}
+            />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Textarea
+              label="Engineering Highlights (EN — 1 per line)"
+              rows={3}
+              {...register('highlightsEnText')}
+            />
+            <Textarea
+              label="أبرز المميزات (AR — سطر لكل نقطة)"
+              dir="rtl"
+              rows={3}
+              {...register('highlightsArText')}
             />
           </div>
 

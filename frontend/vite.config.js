@@ -7,4 +7,17 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-motion': ['framer-motion'],
+          'vendor-query': ['@tanstack/react-query', 'axios', 'zustand'],
+          'vendor-charts': ['recharts'],
+          'vendor-table': ['@tanstack/react-table'],
+        },
+      },
+    },
+  },
 });

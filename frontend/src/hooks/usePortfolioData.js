@@ -18,7 +18,7 @@ export function useProfile() {
         return fallbackCvData.profile;
       }
     },
-    initialData: fallbackCvData.profile,
+    placeholderData: fallbackCvData.profile,
   });
 }
 
@@ -39,9 +39,10 @@ export function useProjects(category = 'all') {
         );
       }
     },
-    initialData: fallbackCvData.projects.filter(
-      (p) => category === 'all' || p.category === category
-    ),
+    placeholderData: () =>
+      fallbackCvData.projects.filter(
+        (p) => category === 'all' || p.category === category
+      ),
   });
 }
 
@@ -58,7 +59,7 @@ export function useSkills() {
         return fallbackCvData.skills;
       }
     },
-    initialData: fallbackCvData.skills,
+    placeholderData: fallbackCvData.skills,
   });
 }
 
@@ -79,9 +80,10 @@ export function useExperience(type = 'all') {
         );
       }
     },
-    initialData: fallbackCvData.experience.filter(
-      (e) => type === 'all' || e.type === type
-    ),
+    placeholderData: () =>
+      fallbackCvData.experience.filter(
+        (e) => type === 'all' || e.type === type
+      ),
   });
 }
 

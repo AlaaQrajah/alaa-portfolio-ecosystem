@@ -1,11 +1,55 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import * as LucideIcons from 'lucide-react';
+import {
+  Atom,
+  Binary,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  FileCode2,
+  GitBranch,
+  Globe,
+  Grid,
+  Layers,
+  Layout,
+  Palette,
+  Server,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Table2,
+  Terminal,
+  Zap,
+} from 'lucide-react';
 import { useDirection } from '../../hooks/useDirection';
 import { useSkills } from '../../hooks/usePortfolioData';
 import { cn } from '../../lib/utils';
 import Badge from '../../components/ui/Badge';
 import Card from '../../components/ui/Card';
+
+const skillIconMap = {
+  Atom,
+  Binary,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  FileCode2,
+  GitBranch,
+  Globe,
+  Grid,
+  Layers,
+  Layout,
+  Palette,
+  Server,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Table2,
+  Terminal,
+  Zap,
+};
 
 export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -58,7 +102,7 @@ export function SkillsSection() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {filteredSkills.map((skill, idx) => {
-          const IconComponent = LucideIcons[skill.icon] || LucideIcons.Code2;
+          const IconComponent = skillIconMap[skill.icon] || Code2;
           return (
             <motion.div
               key={skill._id || skill.name}

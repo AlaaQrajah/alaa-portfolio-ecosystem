@@ -19,6 +19,8 @@ export const projectFormSchema = z.object({
   descriptionAr: z.string().trim().min(1, 'Arabic description is required'),
   longDescriptionEn: z.string().trim().optional().default(''),
   longDescriptionAr: z.string().trim().optional().default(''),
+  highlightsEnText: z.string().trim().optional().default(''),
+  highlightsArText: z.string().trim().optional().default(''),
   category: z.enum(['frontend', 'fullstack', 'ui', 'mobile']).default('frontend'),
   techStackText: z.string().trim().min(1, 'Enter at least one technology'),
   liveUrl: z.string().trim().optional().default(''),
