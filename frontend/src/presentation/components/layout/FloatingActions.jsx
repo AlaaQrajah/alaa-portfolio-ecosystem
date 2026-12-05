@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, MessageCircle } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
-export function FloatingActions({ whatsAppUrl, backToTopLabel = 'Back to top' }) {
+export function FloatingActions({ backToTopLabel = 'Back to top' }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function FloatingActions({ whatsAppUrl, backToTopLabel = 'Back to top' })
   };
 
   return (
-    <div className="fixed bottom-5 end-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-5 left-5 z-40">
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -35,21 +35,6 @@ export function FloatingActions({ whatsAppUrl, backToTopLabel = 'Back to top' })
           </motion.button>
         )}
       </AnimatePresence>
-
-      {whatsAppUrl && (
-        <motion.a
-          href={whatsAppUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="group relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white shadow-lg shadow-emerald-500/30"
-        >
-          <span className="absolute inset-0 rounded-2xl bg-emerald-400/40 animate-ping opacity-40 group-hover:opacity-0" />
-          <MessageCircle className="relative h-5 w-5" />
-        </motion.a>
-      )}
     </div>
   );
 }

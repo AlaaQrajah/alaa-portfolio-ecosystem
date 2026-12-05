@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import AnimatedBackground from '../components/layout/AnimatedBackground.jsx';
 import ScrollProgress from '../components/layout/ScrollProgress.jsx';
 import AuroraDivider from '../components/layout/AuroraDivider.jsx';
+import CrispChat from '../components/common/CrispChat.jsx';
 import {
   FloatingActionsPresenter,
   FooterPresenter,
@@ -36,6 +37,7 @@ function PublicPortfolioPage() {
       </main>
       <FooterPresenter />
       <FloatingActionsPresenter />
+      <CrispChat />
     </div>
   );
 }

@@ -14,5 +14,12 @@ export {
   useExperience,
 } from './adapters/usePortfolioQueries.js';
 export { useSendMessage } from './adapters/useSendMessage.js';
+export {
+  DEFAULT_CRISP_WEBSITE_ID,
+  initCrispChat,
+  setCrispLocale,
+  openCrispChat,
+  closeCrispChat,
+} from './services/CrispChatService.js';
 
 export { AppProviders } from './frameworks/AppProviders.jsx';

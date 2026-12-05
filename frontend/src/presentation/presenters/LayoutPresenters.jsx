@@ -102,11 +102,5 @@ export function FooterPresenter() {
 
 export function FloatingActionsPresenter() {
   const { t } = useDirection();
-  const { data: profile } = useProfile();
-  return (
-    <FloatingActions
-      whatsAppUrl={PhoneNumber.toWhatsAppUrlSafe(profile?.phone || '+31616671557')}
-      backToTopLabel={t.footer.backToTop}
-    />
-  );
+  return <FloatingActions backToTopLabel={t.footer.backToTop} />;
 }
