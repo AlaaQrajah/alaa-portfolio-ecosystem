@@ -3,28 +3,34 @@ import { NextResponse } from 'next/server';
 const ALLOWED_HEADERS =
   'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Accept-Language, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization';
 
+function normalizeOrigin(url) {
+  return String(url || '').trim().replace(/\/+$/, '');
+}
+
 function resolveAllowedOrigin(requestOrigin) {
-  const raw = process.env.CORS_ORIGIN || 'http://localhost:5173';
-  const configured = raw
-    .split(',')
-    .map((item) => item.trim().replace(/\/+$/, ''))
+  const candidates = [
+    process.env.FRONTEND_URL || 'http://localhost:5173',
+    process.env.DASHBOARD_URL || 'http://localhost:5174',
+    ...(process.env.CORS_ORIGIN || '').split(','),
+  ]
+    .map(normalizeOrigin)
     .filter(Boolean);
 
-  if (configured.includes('*')) {
+  if (candidates.includes('*')) {
     return requestOrigin || '*';
   }
 
-  const normalizedRequestOrigin = (requestOrigin || '').replace(/\/+$/, '');
-  if (normalizedRequestOrigin && configured.includes(normalizedRequestOrigin)) {
+  const normalizedRequestOrigin = normalizeOrigin(requestOrigin);
+  if (normalizedRequestOrigin && candidates.includes(normalizedRequestOrigin)) {
     return normalizedRequestOrigin;
   }
 
-  return configured[0] || 'http://localhost:5173';
+  return candidates[0] || 'http://localhost:5173';
 }
 
 /**
- * Handles CORS headers and preflight OPTIONS requests across all /api/* routes
- * so both the React web client (local or Vercel) and future mobile clients connect cleanly.
+ * Handles CORS headers and preflight OPTIONS requests across all /api/* routes,
+ * whitelisting both FRONTEND_URL and DASHBOARD_URL (plus optional CORS_ORIGIN).
  */
 export function middleware(request) {
   const requestOrigin = request.headers.get('origin');

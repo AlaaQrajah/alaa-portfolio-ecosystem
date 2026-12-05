@@ -1,6 +1,5 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'react-router-dom';
 import { Activity, ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
 import { loginFormSchema } from '../../utils/zodSchemas.js';
 import Badge from '../ui/Badge.jsx';
@@ -13,6 +12,7 @@ import LanguageToggle from '../layout/LanguageToggle.jsx';
 export function AdminLoginView({
   isDev,
   defaultEmail,
+  portfolioUrl,
   onSubmitLogin,
   isSubmitting,
   health,
@@ -42,13 +42,17 @@ export function AdminLoginView({
     <div className="min-h-screen flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-cyan-500 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
-            <span>{labels.backToSite}</span>
-          </Link>
+          {portfolioUrl ? (
+            <a
+              href={portfolioUrl}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-cyan-500 transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+              <span>{labels.backToSite}</span>
+            </a>
+          ) : (
+            <span />
+          )}
           <div className="flex items-center gap-2">
             <LanguageToggle lang={lang} onToggle={onToggleLang} />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />

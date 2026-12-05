@@ -1,15 +1,17 @@
 {
   "name": "alaa-portfolio-ecosystem",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "private": true,
-  "description": "Bilingual (AR/EN) Personal Portfolio & Headless Admin Dashboard for Alaa Qrajah",
+  "description": "3-Folder Clean Architecture Monorepo: Public Portfolio (/frontend), Standalone Admin Dashboard (/dashboard), and Centralized Headless API (/backend)",
   "scripts": {
-    "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev": "concurrently -n \"API,WEB,ADMIN\" -c \"cyan,magenta,yellow\" \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev --prefix dashboard\"",
     "dev:backend": "npm run dev --prefix backend",
     "dev:frontend": "npm run dev --prefix frontend",
-    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "dev:dashboard": "npm run dev --prefix dashboard",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend && npm run build --prefix dashboard",
+    "test:core": "npm run test:core --prefix frontend && npm run test:core --prefix dashboard",
     "seed": "npm run seed --prefix backend",
-    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend"
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend && npm install --prefix dashboard"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

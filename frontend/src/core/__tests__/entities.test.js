@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Email } from '../entities/Email.js';
 import { PhoneNumber } from '../entities/PhoneNumber.js';
-import { AuthCredentials } from '../entities/AuthCredentials.js';
 import { validateSkillEntity, computeTopSkills, countSkillsByCategory } from '../entities/SkillEntity.js';
 import { filterProjectsByCriteria, validateProjectEntity } from '../entities/ProjectEntity.js';
 import { validateMessageEntity } from '../entities/MessageEntity.js';
@@ -19,12 +18,6 @@ test('PhoneNumber converts phone number into clean WhatsApp URL', () => {
   const phone = new PhoneNumber('+31 616-671-557');
   assert.equal(phone.toWhatsAppUrl(), 'https://wa.me/31616671557');
   assert.throws(() => new PhoneNumber('123'), /at least 5 digits/);
-});
-
-test('AuthCredentials enforces valid email and minimum password length', () => {
-  const creds = new AuthCredentials({ email: 'alaa@test.com', password: 'secret123' });
-  assert.equal(creds.email, 'alaa@test.com');
-  assert.throws(() => new AuthCredentials({ email: 'alaa@test.com', password: '123' }), /at least 6/);
 });
 
 test('SkillEntity validates proficiency bounds and aggregates stats', () => {

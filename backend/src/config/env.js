@@ -35,7 +35,9 @@ export function getEnv() {
     JWT_SECRET: process.env.JWT_SECRET || 'alaa_super_secret_key_2026',
     ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'alaaqaraja2004@gmail.com',
     ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Admin@2026!',
-    CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:5173',
+    DASHBOARD_URL: process.env.DASHBOARD_URL || 'http://localhost:5174',
+    CORS_ORIGIN: process.env.CORS_ORIGIN || '',
   };
 }
 

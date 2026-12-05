@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   PhoneNumber,
   resolveLocalizedText,
   useAppStore,
   useProfile,
 } from '../../core/index.js';
-import { adminNavLinks, publicNavLinks } from '../config/navLinks.js';
+import { publicNavLinks } from '../config/navLinks.js';
 import { useDirection } from './useDirection.js';
 import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
-import AdminSidebar from '../components/layout/AdminSidebar.jsx';
 import FloatingActions from '../components/layout/FloatingActions.jsx';
 import ThemeToggle from '../components/layout/ThemeToggle.jsx';
 import LanguageToggle from '../components/layout/LanguageToggle.jsx';
@@ -36,6 +34,11 @@ export function NavbarPresenter() {
   const toggleTheme = useAppStore((s) => s.toggleTheme);
   const { data: profile } = useProfile();
   const [activeSection, setActiveSection] = useState('hero');
+
+  const dashboardUrl =
+    import.meta.env.VITE_DASHBOARD_URL !== undefined
+      ? import.meta.env.VITE_DASHBOARD_URL
+      : 'http://localhost:5174';
 
   useEffect(() => {
     const ids = publicNavLinks.map((l) => l.id);
@@ -69,6 +72,7 @@ export function NavbarPresenter() {
       navItems={navItems}
       activeSection={activeSection}
       cvUrl={profile?.cvUrl || '/Alaa_Qrajah_CV.pdf'}
+      dashboardUrl={dashboardUrl}
       downloadCvLabel={t.nav.downloadCv}
       dashboardLabel={t.nav.dashboard}
       theme={theme}
@@ -104,41 +108,6 @@ export function FloatingActionsPresenter() {
     <FloatingActions
       whatsAppUrl={PhoneNumber.toWhatsAppUrlSafe(profile?.phone || '+31616671557')}
       backToTopLabel={t.footer.backToTop}
-    />
-  );
-}
-
-export function AdminSidebarPresenter({ unreadCount = 0 }) {
-  const { lang, t, toggleLang } = useDirection();
-  const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
-  const adminUser = useAppStore((s) => s.adminUser);
-  const logout = useAppStore((s) => s.logout);
-  const navigate = useNavigate();
-
-  const navItems = adminNavLinks.map((item) => ({
-    ...item,
-    label: getNestedValue(t, item.key),
-  }));
-
-  const handleLogout = () => {
-    logout();
-    navigate('/admin/login');
-  };
-
-  return (
-    <AdminSidebar
-      brandName={t.brand.name}
-      adminEmail={adminUser?.email || 'Admin'}
-      navItems={navItems}
-      unreadCount={unreadCount}
-      viewSiteLabel={t.admin.nav.viewSite}
-      logoutLabel={t.admin.nav.logout}
-      onLogout={handleLogout}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-      lang={lang}
-      onToggleLang={toggleLang}
     />
   );
 }

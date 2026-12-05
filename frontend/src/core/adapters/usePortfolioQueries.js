@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
 import { useCoreUseCases } from './CoreContext.js';
-import { useAppStore } from './appStore.js';
 import { fallbackCvData } from '../services/fallbackCvData.js';
 
 export function useProfile() {
@@ -54,31 +53,5 @@ export function useExperience(type = 'all') {
       fallbackCvData.experience.filter(
         (e) => type === 'all' || e.type === type
       ),
-  });
-}
-
-export function useMessages() {
-  const token = useAppStore((s) => s.token);
-  const { contactMessages } = useCoreUseCases();
-  return useQuery({
-    queryKey: ['messages'],
-    enabled: Boolean(token),
-    queryFn: async () => {
-      const result = await contactMessages.listAll();
-      if (!result.ok) throw new Error(result.error);
-      return result.value;
-    },
-  });
-}
-
-export function useHealth() {
-  const { portfolioQueries } = useCoreUseCases();
-  return useQuery({
-    queryKey: ['health'],
-    queryFn: async () => {
-      const result = await portfolioQueries.getHealth();
-      return result.value;
-    },
-    refetchInterval: 30000,
   });
 }

@@ -7,7 +7,7 @@ export function ProtectedRoutePresenter() {
   const { data: messages = [] } = useMessages();
 
   if (!token) {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   const unreadCount = messages.filter((m) => !m.isRead).length;

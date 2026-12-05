@@ -27,6 +27,7 @@ export function AdminSidebar({
   adminEmail,
   navItems = [],
   unreadCount = 0,
+  portfolioUrl,
   viewSiteLabel,
   logoutLabel,
   onLogout,
@@ -77,7 +78,7 @@ export function AdminSidebar({
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>
                 </span>
-                {item.path === '/admin/messages' && unreadCount > 0 && (
+                {item.path === '/messages' && unreadCount > 0 && (
                   <span className="rounded-full bg-cyan-500 px-2 py-0.5 text-[10px] font-bold text-white">
                     {unreadCount}
                   </span>
@@ -94,13 +95,17 @@ export function AdminSidebar({
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
 
-        <NavLink
-          to="/"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors"
-        >
-          <ExternalLink className="h-3.5 w-3.5 text-cyan-500" />
-          <span>{viewSiteLabel}</span>
-        </NavLink>
+        {portfolioUrl && (
+          <a
+            href={portfolioUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-cyan-500" />
+            <span>{viewSiteLabel}</span>
+          </a>
+        )}
 
         <button
           type="button"

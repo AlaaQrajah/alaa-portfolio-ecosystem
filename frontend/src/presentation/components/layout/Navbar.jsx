@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Download, Menu, ShieldCheck, X } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
@@ -11,6 +10,7 @@ export function Navbar({
   navItems = [],
   activeSection = 'hero',
   cvUrl = '/Alaa_Qrajah_CV.pdf',
+  dashboardUrl,
   downloadCvLabel,
   dashboardLabel,
   theme,
@@ -75,13 +75,17 @@ export function Navbar({
             <span>{downloadCvLabel}</span>
           </a>
 
-          <Link
-            to="/admin"
-            className="hidden md:inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-3.5 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 hover:brightness-110 transition-all"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>{dashboardLabel}</span>
-          </Link>
+          {dashboardUrl && (
+            <a
+              href={dashboardUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden md:inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-3.5 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 hover:brightness-110 transition-all"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>{dashboardLabel}</span>
+            </a>
+          )}
 
           <button
             type="button"
@@ -121,14 +125,18 @@ export function Navbar({
                 <Download className="h-3.5 w-3.5 text-cyan-500" />
                 {downloadCvLabel}
               </a>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-xs font-semibold text-white"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                {dashboardLabel}
-              </Link>
+              {dashboardUrl && (
+                <a
+                  href={dashboardUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-xs font-semibold text-white"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  {dashboardLabel}
+                </a>
+              )}
             </div>
           </div>
         </div>

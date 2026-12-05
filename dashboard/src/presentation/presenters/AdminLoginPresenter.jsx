@@ -13,12 +13,13 @@ export function AdminLoginPresenter() {
   const navigate = useNavigate();
   const isDev = import.meta.env.DEV;
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  const portfolioUrl = import.meta.env.VITE_PORTFOLIO_URL || 'http://localhost:5173';
 
   const handleLogin = async (creds) => {
     try {
       await loginMutation.mutateAsync(creds);
       toast.success(t.auth.loginSuccess);
-      navigate('/admin', { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
       toast.error(err?.message || t.auth.loginError);
     }
@@ -28,6 +29,7 @@ export function AdminLoginPresenter() {
     <AdminLoginView
       isDev={isDev}
       defaultEmail={isDev ? 'alaaqaraja2004@gmail.com' : ''}
+      portfolioUrl={portfolioUrl}
       onSubmitLogin={handleLogin}
       isSubmitting={loginMutation.isPending}
       health={health}
