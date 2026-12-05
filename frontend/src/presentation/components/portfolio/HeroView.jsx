@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowDown,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Badge from '../ui/Badge.jsx';
 import Button from '../ui/Button.jsx';
+import TechMarquee from './TechMarquee.jsx';
 
 export function HeroView({
   name,
@@ -24,10 +25,32 @@ export function HeroView({
   githubUrl,
   labels,
 }) {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-120, 120], [6, -6]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-160, 160], [-7, 7]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleCardMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - (rect.left + rect.width / 2));
+    mouseY.set(e.clientY - (rect.top + rect.height / 2));
+  };
+
+  const handleCardMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20"
+      className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20"
     >
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <motion.div
@@ -101,9 +124,15 @@ export function HeroView({
           initial={{ opacity: 0, scale: 0.96, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
+          style={{ perspective: 1000 }}
           className="lg:col-span-5"
         >
-          <div className="relative">
+          <motion.div
+            onMouseMove={handleCardMouseMove}
+            onMouseLeave={handleCardMouseLeave}
+            style={{ rotateX, rotateY }}
+            className="relative"
+          >
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500/30 via-blue-500/30 to-indigo-500/30 blur-xl opacity-75" />
             <div className="relative glass-card rounded-3xl overflow-hidden border border-slate-200/90 dark:border-cyan-400/20">
               <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/90 bg-slate-100/80 dark:bg-slate-950/70 px-5 py-3.5">
@@ -154,6 +183,7 @@ export function HeroView({
                   <span className="text-cyan-600 dark:text-cyan-400">"openToWork"</span>
                   <span className="text-slate-400">: </span>
                   <span className="text-purple-600 dark:text-purple-400 font-semibold">true</span>
+                  <span className="ms-1 inline-block h-4 w-2 align-middle bg-cyan-400 animate-pulse" />
                 </p>
                 <p className="text-slate-400">{'}'}</p>
               </div>
@@ -169,11 +199,15 @@ export function HeroView({
                 </span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 
-      <div className="mt-14 hidden justify-center sm:flex">
+      <div className="mt-12">
+        <TechMarquee />
+      </div>
+
+      <div className="mt-6 hidden justify-center sm:flex">
         <a
           href="#about"
           className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-cyan-500 transition-colors"

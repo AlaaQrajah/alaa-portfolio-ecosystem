@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Award, Briefcase, Code, Globe2, GraduationCap, MapPin } from 'lucide-react';
 import Card from '../ui/Card.jsx';
 import Badge from '../ui/Badge.jsx';
+import CountUpStat from '../ui/CountUpStat.jsx';
 
 const statIcons = [Briefcase, Code, Award, GraduationCap];
 const statColors = ['text-cyan-500', 'text-blue-500', 'text-indigo-500', 'text-emerald-500'];
@@ -46,7 +47,7 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
                 >
                   <Icon className={`h-4 w-4 ${statColors[idx % statColors.length]} mb-2`} />
                   <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                    {item.value}
+                    <CountUpStat value={item.value} />
                   </p>
                   <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     {item.label}

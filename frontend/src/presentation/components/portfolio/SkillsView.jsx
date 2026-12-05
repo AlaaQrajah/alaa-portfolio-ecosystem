@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Atom,
   Binary,
@@ -21,7 +21,7 @@ import {
   Terminal,
   Zap,
 } from 'lucide-react';
-import { cn } from '../../lib/utils.js';
+import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
 
@@ -68,70 +68,62 @@ export function SkillsView({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              type="button"
-              onClick={() => onSelectCategory(cat.key)}
-              className={cn(
-                'rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer',
-                activeCategory === cat.key
-                  ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20'
-                  : 'border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:border-cyan-500/40'
-              )}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        <AnimatedTabs
+          tabs={categories}
+          activeKey={activeCategory}
+          onSelect={onSelectCategory}
+          layoutId="skills-tab-pill"
+        />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {skills.map((skill, idx) => {
-          const IconComponent = skillIconMap[skill.icon] || Code2;
-          return (
-            <motion.div
-              key={skill._id || skill.name}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: Math.min(idx * 0.03, 0.25) }}
-            >
-              <Card hoverable className="p-5 space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-400">
-                      <IconComponent className="h-5 w-5" />
+      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <AnimatePresence mode="popLayout">
+          {skills.map((skill, idx) => {
+            const IconComponent = skillIconMap[skill.icon] || Code2;
+            return (
+              <motion.div
+                key={skill._id || skill.name}
+                layout
+                initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.28, delay: Math.min(idx * 0.02, 0.2) }}
+              >
+                <Card hoverable className="p-5 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-400">
+                        <IconComponent className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                          {skill.name}
+                        </h3>
+                        <p className="text-[11px] uppercase tracking-wider text-slate-400">
+                          {skill.category}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                        {skill.name}
-                      </h3>
-                      <p className="text-[11px] uppercase tracking-wider text-slate-400">
-                        {skill.category}
-                      </p>
-                    </div>
+                    <span className="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">
+                      {skill.proficiency}%
+                    </span>
                   </div>
-                  <span className="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">
-                    {skill.proficiency}%
-                  </span>
-                </div>
 
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.proficiency}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: 'easeOut' }}
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500"
-                  />
-                </div>
-              </Card>
-            </motion.div>
-          );
-        })}
-      </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.proficiency}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, ease: 'easeOut' }}
+                      className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500"
+                    />
+                  </div>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }

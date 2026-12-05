@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   PhoneNumber,
@@ -10,6 +11,7 @@ import { useDirection } from './useDirection.js';
 import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import AdminSidebar from '../components/layout/AdminSidebar.jsx';
+import FloatingActions from '../components/layout/FloatingActions.jsx';
 import ThemeToggle from '../components/layout/ThemeToggle.jsx';
 import LanguageToggle from '../components/layout/LanguageToggle.jsx';
 
@@ -33,6 +35,28 @@ export function NavbarPresenter() {
   const theme = useAppStore((s) => s.theme);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
   const { data: profile } = useProfile();
+  const [activeSection, setActiveSection] = useState('hero');
+
+  useEffect(() => {
+    const ids = publicNavLinks.map((l) => l.id);
+    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const navItems = publicNavLinks.map((link) => ({
     ...link,
@@ -43,6 +67,7 @@ export function NavbarPresenter() {
     <Navbar
       brand={t.brand}
       navItems={navItems}
+      activeSection={activeSection}
       cvUrl={profile?.cvUrl || '/Alaa_Qrajah_CV.pdf'}
       downloadCvLabel={t.nav.downloadCv}
       dashboardLabel={t.nav.dashboard}
@@ -68,6 +93,17 @@ export function FooterPresenter() {
       githubUrl={profile?.github || 'https://github.com/AlaaQrajah'}
       email={profile?.email || 'alaaqaraja2004@gmail.com'}
       whatsAppUrl={PhoneNumber.toWhatsAppUrlSafe(profile?.phone || '+31616671557')}
+    />
+  );
+}
+
+export function FloatingActionsPresenter() {
+  const { t } = useDirection();
+  const { data: profile } = useProfile();
+  return (
+    <FloatingActions
+      whatsAppUrl={PhoneNumber.toWhatsAppUrlSafe(profile?.phone || '+31616671557')}
+      backToTopLabel={t.footer.backToTop}
     />
   );
 }
