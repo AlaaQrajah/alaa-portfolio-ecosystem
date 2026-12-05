@@ -6,7 +6,7 @@ import MessagesInboxView from '../components/dashboard/MessagesInboxView.jsx';
 
 export function MessagesInboxPresenter() {
   const { lang, t } = useDirection();
-  const { data: messages = [] } = useMessages();
+  const { data: messages = [], isLoading, error, refetch } = useMessages();
   const { toggleMessageRead, deleteMessage } = useAdminMutations();
   const [filterUnread, setFilterUnread] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
@@ -35,6 +35,9 @@ export function MessagesInboxPresenter() {
       messages={visibleMessages}
       activeMessage={activeMessage}
       filterUnread={filterUnread}
+      isLoading={isLoading}
+      errorMessage={error?.message || ''}
+      onRetry={() => refetch()}
       onToggleFilterUnread={setFilterUnread}
       onSelectMessage={setSelectedId}
       onToggleRead={handleToggleRead}

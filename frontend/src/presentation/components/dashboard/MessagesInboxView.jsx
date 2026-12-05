@@ -1,4 +1,4 @@
-import { CheckCheck, Mail, MailOpen, Trash2 } from 'lucide-react';
+import { AlertCircle, CheckCheck, Mail, MailOpen, RefreshCw, Trash2 } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import Card from '../ui/Card.jsx';
 import Badge from '../ui/Badge.jsx';
@@ -8,6 +8,9 @@ export function MessagesInboxView({
   messages = [],
   activeMessage,
   filterUnread,
+  isLoading,
+  errorMessage,
+  onRetry,
   onToggleFilterUnread,
   onSelectMessage,
   onToggleRead,
@@ -47,9 +50,24 @@ export function MessagesInboxView({
         </div>
       </div>
 
+      {errorMessage && (
+        <Card className="border-rose-500/30 bg-rose-500/5 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-sm text-rose-600 dark:text-rose-400">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+          <Button size="sm" variant="secondary" onClick={onRetry}>
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Retry</span>
+          </Button>
+        </Card>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5 p-3 space-y-2 max-h-[540px] overflow-y-auto">
-          {messages.length === 0 ? (
+          {isLoading ? (
+            <p className="py-12 text-center text-sm text-slate-500">Loading messages...</p>
+          ) : messages.length === 0 ? (
             <p className="py-12 text-center text-sm text-slate-500">{noDataText}</p>
           ) : (
             messages.map((msg) => {

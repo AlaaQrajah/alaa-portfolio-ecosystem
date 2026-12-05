@@ -32,6 +32,13 @@ export function createHttpClient({ baseURL, getToken, getLang, onUnauthorized })
       if (status === 401) {
         onUnauthorized?.();
       }
+      if (!error?.response) {
+        return Promise.reject(
+          new Error(
+            `Cannot reach API (${baseURL}). Ensure the backend server is running and CORS is enabled.`
+          )
+        );
+      }
       const message =
         error?.response?.data?.message ||
         error?.message ||

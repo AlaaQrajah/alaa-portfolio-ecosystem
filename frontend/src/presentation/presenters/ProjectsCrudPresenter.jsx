@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pencil, Star, Trash2 } from 'lucide-react';
+import { toast } from 'sonner';
 import {
   mapFormDtoToProjectPayload,
   mapProjectToFormDto,
@@ -10,6 +11,8 @@ import {
 import { useDirection } from './useDirection.js';
 import Badge from '../components/ui/Badge.jsx';
 import ProjectsCrudView from '../components/dashboard/ProjectsCrudView.jsx';
+
+const isObjectId = (id) => /^[a-f0-9]{24}$/i.test(String(id || ''));
 
 export function ProjectsCrudPresenter() {
   const { lang, t } = useDirection();
@@ -24,12 +27,20 @@ export function ProjectsCrudPresenter() {
   }, []);
 
   const openEdit = useCallback((item) => {
+    if (!isObjectId(item?._id)) {
+      toast.error('Fallback preview item cannot be edited. Seed MongoDB from Overview first.');
+      return;
+    }
     setEditingItem(item);
     setModalOpen(true);
   }, []);
 
   const handleDelete = useCallback(
     (item) => {
+      if (!isObjectId(item?._id)) {
+        toast.error('Fallback preview item cannot be deleted. Seed MongoDB from Overview first.');
+        return;
+      }
       if (window.confirm(t.admin.common.confirmDelete)) {
         deleteProject.mutate(item._id);
       }

@@ -1,9 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { useAdminMutations, useSkills } from '../../core/index.js';
 import { useDirection } from './useDirection.js';
 import Badge from '../components/ui/Badge.jsx';
 import SkillsCrudView from '../components/dashboard/SkillsCrudView.jsx';
+
+const isObjectId = (id) => /^[a-f0-9]{24}$/i.test(String(id || ''));
 
 const emptySkillDefaults = {
   name: '',
@@ -26,12 +29,20 @@ export function SkillsCrudPresenter() {
   }, []);
 
   const openEdit = useCallback((item) => {
+    if (!isObjectId(item?._id)) {
+      toast.error('Fallback preview skill cannot be edited. Seed MongoDB from Overview first.');
+      return;
+    }
     setEditingItem(item);
     setModalOpen(true);
   }, []);
 
   const handleDelete = useCallback(
     (item) => {
+      if (!isObjectId(item?._id)) {
+        toast.error('Fallback preview skill cannot be deleted. Seed MongoDB from Overview first.');
+        return;
+      }
       if (window.confirm(t.admin.common.confirmDelete)) {
         deleteSkill.mutate(item._id);
       }

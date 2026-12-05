@@ -1,8 +1,9 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
 import { loginFormSchema } from '../../utils/zodSchemas.js';
+import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
 import Input from '../ui/Input.jsx';
 import Button from '../ui/Button.jsx';
@@ -14,6 +15,8 @@ export function AdminLoginView({
   defaultEmail,
   onSubmitLogin,
   isSubmitting,
+  health,
+  apiUrl,
   labels,
   theme,
   onToggleTheme,
@@ -31,6 +34,9 @@ export function AdminLoginView({
       password: '',
     },
   });
+
+  const apiOnline = health?.status === 'healthy';
+  const dbOnline = health?.database === 'connected';
 
   return (
     <div className="min-h-screen flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
@@ -60,6 +66,20 @@ export function AdminLoginView({
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               {labels.subtitle}
             </p>
+            <div className="pt-1 flex flex-wrap justify-center gap-2">
+              <Badge variant={apiOnline ? 'emerald' : 'rose'}>
+                <Activity className="h-3 w-3" />
+                API: {apiOnline ? 'Online' : 'Offline'}
+              </Badge>
+              <Badge variant={dbOnline ? 'cyan' : 'amber'}>
+                DB: {health?.database || 'offline'}
+              </Badge>
+            </div>
+            {!apiOnline && (
+              <p dir="ltr" className="text-[11px] font-mono text-rose-500 dark:text-rose-400">
+                Target API unreachable: {apiUrl}
+              </p>
+            )}
           </div>
 
           <form onSubmit={handleSubmit(onSubmitLogin)} className="space-y-4" noValidate>
