@@ -13,7 +13,9 @@ export function AdminLoginPresenter() {
   const navigate = useNavigate();
   const isDev = import.meta.env.DEV;
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-  const portfolioUrl = import.meta.env.VITE_PORTFOLIO_URL || 'http://localhost:5173';
+  const portfolioUrl =
+    import.meta.env.VITE_PORTFOLIO_URL ||
+    (import.meta.env.DEV ? 'http://localhost:5173' : '');
 
   const handleLogin = async (creds) => {
     try {

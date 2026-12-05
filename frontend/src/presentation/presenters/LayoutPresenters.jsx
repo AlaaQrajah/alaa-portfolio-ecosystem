@@ -36,9 +36,8 @@ export function NavbarPresenter() {
   const [activeSection, setActiveSection] = useState('hero');
 
   const dashboardUrl =
-    import.meta.env.VITE_DASHBOARD_URL !== undefined
-      ? import.meta.env.VITE_DASHBOARD_URL
-      : 'http://localhost:5174';
+    import.meta.env.VITE_DASHBOARD_URL ||
+    (import.meta.env.DEV ? 'http://localhost:5174' : '');
 
   useEffect(() => {
     const ids = publicNavLinks.map((l) => l.id);

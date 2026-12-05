@@ -16,7 +16,9 @@ export function AdminSidebarPresenter({ unreadCount = 0 }) {
   const logout = useAppStore((s) => s.logout);
   const navigate = useNavigate();
 
-  const portfolioUrl = import.meta.env.VITE_PORTFOLIO_URL || 'http://localhost:5173';
+  const portfolioUrl =
+    import.meta.env.VITE_PORTFOLIO_URL ||
+    (import.meta.env.DEV ? 'http://localhost:5173' : '');
 
   const navItems = adminNavLinks.map((item) => ({
     ...item,
