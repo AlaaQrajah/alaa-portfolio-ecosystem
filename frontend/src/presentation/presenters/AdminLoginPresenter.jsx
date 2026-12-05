@@ -1,0 +1,40 @@
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { useAdminLogin, useAppStore } from '../../core/index.js';
+import { useDirection } from './useDirection.js';
+import AdminLoginView from '../components/dashboard/AdminLoginView.jsx';
+
+export function AdminLoginPresenter() {
+  const { lang, t, toggleLang } = useDirection();
+  const theme = useAppStore((s) => s.theme);
+  const toggleTheme = useAppStore((s) => s.toggleTheme);
+  const loginMutation = useAdminLogin();
+  const navigate = useNavigate();
+  const isDev = import.meta.env.DEV;
+
+  const handleLogin = async (creds) => {
+    try {
+      await loginMutation.mutateAsync(creds);
+      toast.success(t.auth.loginSuccess);
+      navigate('/admin', { replace: true });
+    } catch (err) {
+      toast.error(err?.message || t.auth.loginError);
+    }
+  };
+
+  return (
+    <AdminLoginView
+      isDev={isDev}
+      defaultEmail={isDev ? 'alaaqaraja2004@gmail.com' : ''}
+      onSubmitLogin={handleLogin}
+      isSubmitting={loginMutation.isPending}
+      labels={t.auth}
+      theme={theme}
+      onToggleTheme={toggleTheme}
+      lang={lang}
+      onToggleLang={toggleLang}
+    />
+  );
+}
+
+export default AdminLoginPresenter;

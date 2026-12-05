@@ -1,12 +1,13 @@
 {
   "name": "alaa-portfolio-frontend",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build",
-    "preview": "vite preview --port 5173"
+    "preview": "vite preview --port 5173",
+    "test:core": "node --test src/core/__tests__/*.test.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

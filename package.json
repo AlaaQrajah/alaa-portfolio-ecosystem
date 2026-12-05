@@ -1,6 +1,6 @@
 {
   "name": "alaa-portfolio-ecosystem",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Bilingual (AR/EN) Personal Portfolio & Headless Admin Dashboard for Alaa Qrajah",
   "scripts": {
