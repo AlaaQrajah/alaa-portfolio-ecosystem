@@ -27,6 +27,11 @@ export function setCrispLocale(lang = 'en') {
   window.$crisp.push(['config', 'locale', lang === 'ar' ? 'ar' : 'en']);
 }
 
+export function setCrispTheme(theme = 'dark') {
+  if (typeof window === 'undefined' || !Array.isArray(window.$crisp)) return;
+  window.$crisp.push(['config', 'color:theme', theme === 'dark' ? 'blue_grey' : 'blue']);
+}
+
 export function openCrispChat() {
   if (typeof window === 'undefined' || !Array.isArray(window.$crisp)) return;
   window.$crisp.push(['do', 'chat:show']);

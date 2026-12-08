@@ -17,6 +17,7 @@ export function mapProjectToFormDto(item) {
       techStackText: 'React.js, Tailwind CSS',
       liveUrl: '',
       repoUrl: 'https://github.com/AlaaQrajah',
+      imageUrl: '',
       featured: false,
       order: 0,
     };
@@ -34,6 +35,7 @@ export function mapProjectToFormDto(item) {
     techStackText: (item.techStack || []).join(', '),
     liveUrl: item.liveUrl || '',
     repoUrl: item.repoUrl || '',
+    imageUrl: item.imageUrl || '',
     featured: Boolean(item.featured),
     order: item.order ?? 0,
   };
@@ -64,6 +66,7 @@ export function mapFormDtoToProjectPayload(values) {
       .filter(Boolean),
     liveUrl: values.liveUrl,
     repoUrl: values.repoUrl,
+    imageUrl: values.imageUrl,
     featured: values.featured,
     order: values.order,
   };
@@ -141,6 +144,7 @@ export function mapProfileToFormDto(profile) {
     github: profile.github || '',
     linkedin: profile.linkedin || '',
     cvUrl: profile.cvUrl || '/Alaa_Qrajah_CV.pdf',
+    avatarUrl: profile.avatarUrl || '',
     yearsExperience: profile.stats?.yearsExperience ?? 2,
     projectsCount: profile.stats?.projectsCount ?? 12,
     certificationsCount: profile.stats?.certificationsCount ?? 4,
@@ -160,6 +164,7 @@ export function mapFormDtoToProfilePayload(values) {
     github: values.github,
     linkedin: values.linkedin,
     cvUrl: values.cvUrl,
+    avatarUrl: values.avatarUrl,
     stats: {
       yearsExperience: values.yearsExperience,
       projectsCount: values.projectsCount,

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import {
   filterProjectsByCriteria,
+  openCrispChat,
   PhoneNumber,
   PROJECT_CATEGORIES,
   resolveLocalizedText,
@@ -32,6 +33,7 @@ export function HeroPresenter() {
       availability={resolveLocalizedText(profile?.availability, lang) || t.hero.badge}
       location={resolveLocalizedText(profile?.location, lang)}
       cvUrl={profile?.cvUrl || '/Alaa_Qrajah_CV.pdf'}
+      avatarUrl={profile?.avatarUrl || ''}
       githubUrl={profile?.github || 'https://github.com/AlaaQrajah'}
       labels={t.hero}
     />
@@ -156,6 +158,7 @@ export function ProjectsPresenter() {
           : proj.highlights?.en || [],
       liveUrl: proj.liveUrl,
       repoUrl: proj.repoUrl,
+      imageUrl: proj.imageUrl || '',
       featured: Boolean(proj.featured),
     }));
   }, [rawProjects, category, search, lang, t]);
@@ -235,6 +238,7 @@ export function ContactPresenter() {
     <ContactView
       contactCards={contactCards}
       onCopy={handleCopy}
+      onOpenLiveChat={openCrispChat}
       onSubmitMessage={handleSubmitMessage}
       isSubmitting={sendMutation.isPending}
       labels={t.contact}

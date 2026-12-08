@@ -5,6 +5,8 @@ import {
   openCrispChat,
   closeCrispChat,
   setCrispLocale,
+  setCrispTheme,
+  useAppStore,
 } from '../../../core/index.js';
 import { useDirection } from '../../presenters/useDirection.js';
 
@@ -14,6 +16,7 @@ import { useDirection } from '../../presenters/useDirection.js';
  */
 export function CrispChat({ websiteId }) {
   const { lang } = useDirection();
+  const theme = useAppStore((s) => s.theme);
   const resolvedId =
     websiteId || import.meta.env.VITE_CRISP_WEBSITE_ID || DEFAULT_CRISP_WEBSITE_ID;
 
@@ -24,6 +27,10 @@ export function CrispChat({ websiteId }) {
   useEffect(() => {
     setCrispLocale(lang);
   }, [lang]);
+
+  useEffect(() => {
+    setCrispTheme(theme);
+  }, [theme]);
 
   return null;
 }

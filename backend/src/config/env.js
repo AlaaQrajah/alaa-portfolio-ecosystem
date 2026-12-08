@@ -38,6 +38,8 @@ export function getEnv() {
     FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:5173',
     DASHBOARD_URL: process.env.DASHBOARD_URL || 'http://localhost:5174',
     CORS_ORIGIN: process.env.CORS_ORIGIN || '',
+    RESEND_API_KEY: process.env.RESEND_API_KEY || '',
+    NOTIFICATION_EMAIL: process.env.NOTIFICATION_EMAIL || '',
   };
 }
 

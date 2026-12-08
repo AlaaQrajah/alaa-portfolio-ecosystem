@@ -25,6 +25,7 @@ export const projectFormSchema = z.object({
   techStackText: z.string().trim().min(1, 'Enter at least one technology'),
   liveUrl: z.string().trim().optional().default(''),
   repoUrl: z.string().trim().optional().default(''),
+  imageUrl: z.string().trim().optional().default(''),
   featured: z.boolean().default(false),
   order: z.coerce.number().default(0),
 });
@@ -70,6 +71,7 @@ export const profileFormSchema = z.object({
   github: z.string().trim().optional().default(''),
   linkedin: z.string().trim().optional().default(''),
   cvUrl: z.string().trim().optional().default('/Alaa_Qrajah_CV.pdf'),
+  avatarUrl: z.string().trim().optional().default(''),
   yearsExperience: z.coerce.number().min(0).default(2),
   projectsCount: z.coerce.number().min(0).default(12),
   certificationsCount: z.coerce.number().min(0).default(4),

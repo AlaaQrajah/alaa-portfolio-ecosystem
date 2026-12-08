@@ -9,6 +9,19 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={project.title} maxWidth="max-w-2xl">
       <div className="space-y-6">
+        {project.imageUrl && (
+          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+            <img
+              src={project.imageUrl}
+              alt={project.title}
+              loading="lazy"
+              className="max-h-64 w-full object-cover"
+              onError={(e) => {
+                e.currentTarget.parentElement.style.display = 'none';
+              }}
+            />
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="cyan">
             <Layers className="h-3.5 w-3.5" />

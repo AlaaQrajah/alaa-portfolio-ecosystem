@@ -81,3 +81,26 @@ test('MessageEntity enforces contact message invariants', () => {
   });
   assert.equal(valid.email, 'sarah@company.com');
 });
+
+test('ProjectEntity and ProfileEntity preserve optional imageUrl and avatarUrl', async () => {
+  const { validateProfileEntity } = await import('../entities/ProfileEntity.js');
+  const project = validateProjectEntity({
+    title: { en: 'Visual App', ar: 'تطبيق مرئي' },
+    description: { en: 'Has cover', ar: 'يحتوي صورة' },
+    techStack: ['React'],
+    imageUrl: ' https://cdn.example.com/cover.png ',
+  });
+  assert.equal(project.imageUrl, 'https://cdn.example.com/cover.png');
+
+  const profile = validateProfileEntity({
+    name: { en: 'Alaa', ar: 'علاء' },
+    title: { en: 'Frontend', ar: 'واجهات' },
+    location: { en: 'Aleppo', ar: 'حلب' },
+    availability: { en: 'Open', ar: 'متاح' },
+    summary: { en: 'Engineer', ar: 'مهندس' },
+    email: 'alaaqaraja2004@gmail.com',
+    phone: '+31616671557',
+    avatarUrl: ' https://cdn.example.com/avatar.png ',
+  });
+  assert.equal(profile.avatarUrl, 'https://cdn.example.com/avatar.png');
+});

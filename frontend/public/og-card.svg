@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 120) scale(360)">
+      <stop stop-color="#06B6D4" stop-opacity="0.26" />
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 500) scale(380)">
+      <stop stop-color="#6366F1" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="220" cy="120" r="360" fill="url(#orb1)" />
+  <circle cx="1020" cy="500" r="380" fill="url(#orb2)" />
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#0B1220" fill-opacity="0.82" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="116" y="122" width="76" height="76" rx="20" fill="url(#accent)" />
+  <text x="154" y="172" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="34" font-weight="800">AQ</text>
+  <text x="116" y="274" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="60" font-weight="800">Alaa Qrajah | علاء قراجة</text>
+  <text x="116" y="340" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="30" font-weight="600">Front-End Developer &amp; Informatics Engineering Student</text>
+  <text x="116" y="405" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="24">React.js • Next.js API • Tailwind CSS • Clean Architecture • Bilingual AR/EN</text>
+  <rect x="116" y="458" width="290" height="48" rx="24" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+  <text x="261" y="489" text-anchor="middle" fill="#67E8F9" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Available for Hire &amp; Remote</text>
+</svg>

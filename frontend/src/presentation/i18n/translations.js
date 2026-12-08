@@ -14,6 +14,7 @@ export const translations = {
       contact: 'Contact',
       dashboard: 'Admin',
       downloadCv: 'Download CV',
+      skipToContent: 'Skip to main content',
     },
     hero: {
       badge: 'Available for Internships & Freelance',
@@ -103,6 +104,9 @@ export const translations = {
       locationLabel: 'Location',
       githubLabel: 'GitHub Profile',
       copySuccess: 'Copied to clipboard!',
+      liveChatTitle: 'Instant Live Chat',
+      liveChatSub: 'Prefer real-time messaging? Chat with me directly right now.',
+      liveChatBtn: 'Start Live Chat',
       form: {
         name: 'Your Name',
         namePlaceholder: 'e.g. Sarah Ahmed',
@@ -258,6 +262,7 @@ export const translations = {
       contact: 'تواصل معي',
       dashboard: 'لوحة التحكم',
       downloadCv: 'السيرة الذاتية',
+      skipToContent: 'تخطي إلى المحتوى الرئيسي',
     },
     hero: {
       badge: 'متاح للتدريب والمشاريع الحرة',
@@ -347,6 +352,9 @@ export const translations = {
       locationLabel: 'الموقع',
       githubLabel: 'حساب GitHub',
       copySuccess: 'تم النسخ إلى الحافظة!',
+      liveChatTitle: 'محادثة فورية مباشرة',
+      liveChatSub: 'تفضل التواصل السريع؟ ابدأ محادثة مباشرة معي الآن.',
+      liveChatBtn: 'بدء المحادثة المباشرة',
       form: {
         name: 'الاسم الكامل',
         namePlaceholder: 'مثال: أحمد محمد',

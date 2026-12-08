@@ -74,6 +74,7 @@ export function NavbarPresenter() {
       dashboardUrl={dashboardUrl}
       downloadCvLabel={t.nav.downloadCv}
       dashboardLabel={t.nav.dashboard}
+      skipToContentLabel={t.nav.skipToContent}
       theme={theme}
       onToggleTheme={toggleTheme}
       lang={lang}

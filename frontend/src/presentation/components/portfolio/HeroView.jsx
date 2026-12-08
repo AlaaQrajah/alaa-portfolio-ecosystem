@@ -22,6 +22,7 @@ export function HeroView({
   availability,
   location,
   cvUrl,
+  avatarUrl,
   githubUrl,
   labels,
 }) {
@@ -70,17 +71,29 @@ export function HeroView({
             </span>
           </div>
 
-          <div className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
-              {labels.greeting}
-            </p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.15]">
-              <span className="gradient-text">{name}</span>
-            </h1>
-            <h2 className="text-xl font-bold text-slate-700 dark:text-slate-200 sm:text-2xl">
-              {title}
-            </h2>
+          <div className="flex items-center gap-4">
+            {avatarUrl && (
+              <div className="relative shrink-0">
+                <div className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 opacity-80 blur-[2px]" />
+                <img
+                  src={avatarUrl}
+                  alt={name || englishName}
+                  className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-lg"
+                />
+              </div>
+            )}
+            <div className="space-y-3">
+              <p className="text-sm font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+                {labels.greeting}
+              </p>
+              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.15]">
+                <span className="gradient-text">{name}</span>
+              </h1>
+            </div>
           </div>
+          <h2 className="text-xl font-bold text-slate-700 dark:text-slate-200 sm:text-2xl">
+            {title}
+          </h2>
 
           <p className="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
             {summary}

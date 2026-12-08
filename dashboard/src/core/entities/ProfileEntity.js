@@ -28,6 +28,7 @@ export function validateProfileEntity(input) {
     github: String(input?.github ?? '').trim(),
     linkedin: String(input?.linkedin ?? '').trim(),
     cvUrl: String(input?.cvUrl ?? '/Alaa_Qrajah_CV.pdf').trim() || '/Alaa_Qrajah_CV.pdf',
+    avatarUrl: String(input?.avatarUrl ?? '').trim(),
     stats: {
       yearsExperience: Math.max(0, Number(stats.yearsExperience ?? 2)),
       projectsCount: Math.max(0, Number(stats.projectsCount ?? 12)),

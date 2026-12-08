@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Copy, Github, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Copy, Github, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { contactFormSchema } from '../../utils/zodSchemas.js';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
@@ -18,6 +18,7 @@ const channelIconMap = {
 export function ContactView({
   contactCards = [],
   onCopy,
+  onOpenLiveChat,
   onSubmitMessage,
   isSubmitting,
   labels,
@@ -29,7 +30,7 @@ export function ContactView({
     formState: { errors },
   } = useForm({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: { name: '', email: '', subject: '', message: '' },
+    defaultValues: { name: '', email: '', subject: '', message: '', website: '' },
   });
 
   const handleFormSubmit = async (values) => {
@@ -110,10 +111,42 @@ export function ContactView({
               </Card>
             );
           })}
+
+          {onOpenLiveChat && (
+            <Card className="p-4 border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-transparent to-indigo-500/10">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    {labels.liveChatTitle}
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    {labels.liveChatSub}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={onOpenLiveChat}
+                  className="shrink-0"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{labels.liveChatBtn}</span>
+                </Button>
+              </div>
+            </Card>
+          )}
         </div>
 
         <Card className="lg:col-span-7">
           <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4" noValidate>
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+              {...register('website')}
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
                 id="contact-name"

@@ -85,6 +85,7 @@ export const messageSchema = z.object({
   email: z.string().trim().email('Valid email is required'),
   subject: z.string().trim().min(2, 'Subject is required'),
   message: z.string().trim().min(5, 'Message must be at least 5 characters'),
+  website: z.string().trim().optional().default(''),
 });
 
 export const messagePatchSchema = z.object({

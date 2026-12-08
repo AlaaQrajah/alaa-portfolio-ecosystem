@@ -13,11 +13,14 @@ export function ProfileEditorView({ formDefaults, isSaving, onSubmitProfile, lab
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(profileFormSchema),
     defaultValues: formDefaults,
   });
+
+  const watchedAvatarUrl = watch('avatarUrl');
 
   useEffect(() => {
     reset(formDefaults);
@@ -104,6 +107,29 @@ export function ProfileEditorView({ formDefaults, isSaving, onSubmitProfile, lab
             <Input label="Phone" error={errors.phone?.message} {...register('phone')} />
             <Input label="GitHub URL" {...register('github')} />
             <Input label="CV File Path" {...register('cvUrl')} />
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 items-end">
+            <Input label="LinkedIn URL" {...register('linkedin')} />
+            <div className="flex items-center gap-3">
+              <div className="flex-1">
+                <Input
+                  label="Avatar Image URL (Optional)"
+                  placeholder="https://avatars.githubusercontent.com/..."
+                  {...register('avatarUrl')}
+                />
+              </div>
+              {watchedAvatarUrl && (
+                <img
+                  src={watchedAvatarUrl}
+                  alt="Avatar preview"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover border border-cyan-500/40"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              )}
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

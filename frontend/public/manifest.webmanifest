@@ -1,0 +1,16 @@
+{
+  "name": "Alaa Qrajah | Portfolio",
+  "short_name": "Alaa Qrajah",
+  "description": "Bilingual (AR/EN) Front-End Developer & Informatics Engineering Student Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#06B6D4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

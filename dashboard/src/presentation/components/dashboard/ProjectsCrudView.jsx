@@ -26,11 +26,14 @@ export function ProjectsCrudView({
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(projectFormSchema),
     defaultValues: formDefaults,
   });
+
+  const watchedImageUrl = watch('imageUrl');
 
   useEffect(() => {
     reset(formDefaults);
@@ -146,6 +149,26 @@ export function ProjectsCrudView({
             <Input label={labels.fields.liveUrl} {...register('liveUrl')} />
             <Input label={labels.fields.repoUrl} {...register('repoUrl')} />
             <Input type="number" label="Order" {...register('order')} />
+          </div>
+
+          <div className="space-y-2">
+            <Input
+              label="Cover Image URL (Optional)"
+              placeholder="https://images.unsplash.com/..."
+              {...register('imageUrl')}
+            />
+            {watchedImageUrl && (
+              <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-slate-900">
+                <img
+                  src={watchedImageUrl}
+                  alt="Project preview"
+                  className="h-32 w-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
+            )}
           </div>
 
           <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer">

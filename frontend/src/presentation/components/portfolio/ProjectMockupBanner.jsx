@@ -86,7 +86,11 @@ export function ProjectMockupBanner({ category, imageUrl, index = 0, children })
         <img
           src={imageUrl}
           alt=""
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
         />
       ) : (
         <WireframePreview category={category} />

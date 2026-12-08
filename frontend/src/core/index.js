@@ -18,6 +18,7 @@ export {
   DEFAULT_CRISP_WEBSITE_ID,
   initCrispChat,
   setCrispLocale,
+  setCrispTheme,
   openCrispChat,
   closeCrispChat,
 } from './services/CrispChatService.js';

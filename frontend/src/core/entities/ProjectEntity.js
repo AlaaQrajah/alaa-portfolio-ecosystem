@@ -36,6 +36,7 @@ export function validateProjectEntity(input) {
     techStack,
     liveUrl: String(input?.liveUrl ?? '').trim(),
     repoUrl: String(input?.repoUrl ?? '').trim(),
+    imageUrl: String(input?.imageUrl ?? '').trim(),
     featured: Boolean(input?.featured),
     order: Number(input?.order ?? 0) || 0,
   };
