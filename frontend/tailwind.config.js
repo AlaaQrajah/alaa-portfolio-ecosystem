@@ -5,15 +5,24 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'system-ui', 'sans-serif'],
-        arabic: ['"Cairo"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
+        arabic: ['var(--font-body-ar)', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        obsidian: '#070B14',
-        alabaster: '#F8FAFC',
-        cyberCyan: '#06B6D4',
-        auroraIndigo: '#6366F1',
+        themePrimary: 'var(--bg-primary)',
+        themeSurface: 'var(--bg-surface)',
+        themeBorder: 'var(--border-color)',
+        themeAccent: 'var(--accent-primary)',
+        themeAccentSoft: 'var(--accent-secondary)',
+        themeText: 'var(--text-primary)',
+        themeMuted: 'var(--text-secondary)',
+        themeBtnText: 'var(--btn-text)',
+      },
+      borderRadius: {
+        themeCard: 'var(--radius-card)',
+        themeBtn: 'var(--radius-button)',
       },
       animation: {
         'float-slow': 'floatSlow 9s ease-in-out infinite',
@@ -25,8 +34,8 @@ export default {
           '50%': { transform: 'translateY(-18px) translateX(10px)' },
         },
         pulseGlow: {
-          '0%, 100%': { opacity: '0.45' },
-          '50%': { opacity: '0.85' },
+          '0%, 100%': { opacity: '0.55' },
+          '50%': { opacity: '0.95' },
         },
       },
     },

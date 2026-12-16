@@ -24,22 +24,34 @@ export function ProjectsGalleryView({
       <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl space-y-2">
           <Badge variant="cyan">{labels.eyebrow}</Badge>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+          <h2
+            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {labels.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base opacity-90" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search
+              className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2"
+              style={{ color: 'var(--text-secondary)' }}
+            />
             <input
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={labels.searchPlaceholder}
-              className="w-full sm:w-60 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/85 dark:bg-slate-900/60 ps-10 pe-4 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                borderColor: 'var(--card-border)',
+                backgroundColor: 'color-mix(in srgb, var(--bg-surface) 32%, var(--bg-primary))',
+                color: 'var(--text-primary)',
+              }}
+              className="w-full sm:w-60 border ps-10 pe-4 py-2 text-xs placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-themeAccent/30 theme-transition"
             />
           </div>
 
@@ -54,7 +66,7 @@ export function ProjectsGalleryView({
       </div>
 
       {projects.length === 0 ? (
-        <Card className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+        <Card className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
           {labels.empty}
         </Card>
       ) : (
@@ -88,7 +100,15 @@ export function ProjectsGalleryView({
                       )}
                     </div>
                     <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 dark:bg-slate-950/85 text-cyan-600 dark:text-cyan-400 shadow-sm">
+                      <div
+                        className="flex h-10 w-10 items-center justify-center border shadow-sm backdrop-blur-md"
+                        style={{
+                          borderRadius: 'var(--radius-button)',
+                          borderColor: 'var(--card-border)',
+                          backgroundColor: 'color-mix(in srgb, var(--bg-primary) 82%, transparent)',
+                          color: 'var(--accent-secondary)',
+                        }}
+                      >
                         <FolderGit2 className="h-4 w-4" />
                       </div>
                       <div className="flex items-center gap-2">
@@ -98,7 +118,14 @@ export function ProjectsGalleryView({
                             target="_blank"
                             rel="noreferrer"
                             aria-label="Source code"
-                            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 dark:bg-slate-950/85 text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-colors"
+                            style={{
+                              borderRadius: 'var(--radius-button)',
+                              borderColor: 'var(--card-border)',
+                              backgroundColor:
+                                'color-mix(in srgb, var(--bg-primary) 82%, transparent)',
+                              color: 'var(--text-primary)',
+                            }}
+                            className="flex h-9 w-9 items-center justify-center border backdrop-blur-md hover:brightness-125 theme-transition"
                           >
                             <Github className="h-4 w-4" />
                           </a>
@@ -109,7 +136,14 @@ export function ProjectsGalleryView({
                             target="_blank"
                             rel="noreferrer"
                             aria-label="Live demo"
-                            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 dark:bg-slate-950/85 text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-colors"
+                            style={{
+                              borderRadius: 'var(--radius-button)',
+                              borderColor: 'var(--card-border)',
+                              backgroundColor:
+                                'color-mix(in srgb, var(--bg-primary) 82%, transparent)',
+                              color: 'var(--text-primary)',
+                            }}
+                            className="flex h-9 w-9 items-center justify-center border backdrop-blur-md hover:brightness-125 theme-transition"
                           >
                             <ExternalLink className="h-4 w-4" />
                           </a>
@@ -120,10 +154,16 @@ export function ProjectsGalleryView({
 
                   <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
                     <div className="space-y-2.5">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      <h3
+                        className="font-heading text-lg font-bold"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
                         {project.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">
+                      <p
+                        className="text-sm leading-relaxed line-clamp-3 opacity-90"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
                         {project.description}
                       </p>
                     </div>

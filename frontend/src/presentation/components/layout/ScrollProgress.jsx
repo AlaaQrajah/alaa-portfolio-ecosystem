@@ -11,8 +11,13 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed top-0 inset-x-0 z-50 h-[3px] origin-left rtl:origin-right bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 shadow-[0_0_12px_rgba(6,182,212,0.65)]"
+      style={{
+        scaleX,
+        background:
+          'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--text-primary))',
+        boxShadow: '0 0 12px var(--ambient-glow-color)',
+      }}
+      className="fixed top-0 inset-x-0 z-50 h-[3px] origin-left rtl:origin-right"
     />
   );
 }

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import AnimatedBackground from '../components/layout/AnimatedBackground.jsx';
+import AmbientBackdrop from '../components/theme/AmbientBackdrop.jsx';
+import ThemeSwitcher from '../components/theme/ThemeSwitcher.jsx';
 import ScrollProgress from '../components/layout/ScrollProgress.jsx';
 import AuroraDivider from '../components/layout/AuroraDivider.jsx';
 import CrispChat from '../components/common/CrispChat.jsx';
@@ -37,6 +38,7 @@ function PublicPortfolioPage() {
       </main>
       <FooterPresenter />
       <FloatingActionsPresenter />
+      <ThemeSwitcher />
       <CrispChat />
     </div>
   );
@@ -45,7 +47,7 @@ function PublicPortfolioPage() {
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <AnimatedBackground />
+      <AmbientBackdrop />
       <Routes>
         <Route path="/" element={<PublicPortfolioPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

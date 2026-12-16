@@ -60,10 +60,13 @@ export function SkillsView({
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
         <div className="max-w-2xl space-y-2">
           <Badge variant="cyan">{labels.eyebrow}</Badge>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+          <h2
+            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {labels.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base opacity-90" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
@@ -92,30 +95,53 @@ export function SkillsView({
                 <Card hoverable className="p-5 space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-indigo-500/15 text-cyan-600 dark:text-cyan-400">
+                      <div
+                        className="flex h-10 w-10 items-center justify-center"
+                        style={{
+                          borderRadius: 'var(--radius-button)',
+                          background:
+                            'linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 24%, transparent), color-mix(in srgb, var(--accent-secondary) 18%, transparent))',
+                          color: 'var(--accent-secondary)',
+                        }}
+                      >
                         <IconComponent className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 className="font-heading text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                           {skill.name}
                         </h3>
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400">
+                        <p
+                          className="text-[11px] uppercase tracking-wider opacity-75"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
                           {skill.category}
                         </p>
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">
+                    <span
+                      className="font-mono text-xs font-bold"
+                      style={{ color: 'var(--accent-secondary)' }}
+                    >
                       {skill.proficiency}%
                     </span>
                   </div>
 
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div
+                    className="h-2 w-full overflow-hidden rounded-full"
+                    style={{
+                      backgroundColor: 'color-mix(in srgb, var(--bg-primary) 75%, transparent)',
+                    }}
+                  >
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.proficiency}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.7, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500"
+                      className="h-full rounded-full"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
+                      }}
                     />
                   </div>
                 </Card>

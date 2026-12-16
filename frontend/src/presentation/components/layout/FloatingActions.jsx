@@ -29,7 +29,13 @@ export function FloatingActions({ backToTopLabel = 'Back to top' }) {
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
             onClick={scrollToTop}
             aria-label={backToTopLabel}
-            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg text-slate-700 dark:text-slate-200 shadow-lg hover:border-cyan-500 hover:text-cyan-500 transition-colors cursor-pointer"
+            style={{
+              borderRadius: 'var(--radius-button)',
+              borderColor: 'var(--card-border)',
+              backgroundColor: 'color-mix(in srgb, var(--bg-surface) 75%, var(--bg-primary))',
+              color: 'var(--text-primary)',
+            }}
+            className="flex h-11 w-11 items-center justify-center border backdrop-blur-lg shadow-lg hover:brightness-125 theme-transition cursor-pointer"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>

@@ -19,19 +19,29 @@ export function AnimatedTabs({
             key={tab.key}
             type="button"
             onClick={() => onSelect(tab.key)}
+            style={{
+              borderRadius: 'var(--radius-button)',
+              color: isActive ? 'var(--btn-text)' : 'var(--text-secondary)',
+              borderColor: isActive ? 'transparent' : 'var(--card-border)',
+              backgroundColor: isActive
+                ? 'transparent'
+                : 'color-mix(in srgb, var(--bg-surface) 34%, var(--bg-primary))',
+            }}
             className={cn(
-              'relative rounded-xl text-xs font-bold transition-colors cursor-pointer select-none',
-              paddingClass,
-              isActive
-                ? 'text-white'
-                : 'border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:border-cyan-500/40'
+              'relative border text-xs font-bold theme-transition cursor-pointer select-none hover:brightness-110',
+              paddingClass
             )}
           >
             {isActive && (
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-md shadow-cyan-500/20"
+                className="absolute inset-0 shadow-md"
+                style={{
+                  borderRadius: 'var(--radius-button)',
+                  background:
+                    'var(--btn-bg, linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)))',
+                }}
               />
             )}
             <span className="relative z-10">{tab.label}</span>

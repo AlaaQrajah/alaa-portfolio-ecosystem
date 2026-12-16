@@ -6,9 +6,15 @@ export function LanguageToggle({ lang = 'en', onToggle }) {
       type="button"
       onClick={onToggle}
       aria-label="Toggle language"
-      className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700/70 bg-white/80 dark:bg-slate-900/70 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-300 transition-all cursor-pointer"
+      style={{
+        borderRadius: 'var(--radius-button)',
+        borderColor: 'var(--card-border)',
+        backgroundColor: 'color-mix(in srgb, var(--bg-surface) 45%, var(--bg-primary))',
+        color: 'var(--text-primary)',
+      }}
+      className="inline-flex h-10 items-center gap-1.5 border px-3 text-xs font-bold theme-transition hover:brightness-110 cursor-pointer"
     >
-      <Languages className="h-3.5 w-3.5 text-cyan-500" />
+      <Languages className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
       <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
     </button>
   );

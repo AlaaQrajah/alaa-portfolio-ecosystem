@@ -42,17 +42,20 @@ export function ContactView({
     <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="mb-10 max-w-2xl space-y-2">
         <Badge variant="indigo">{labels.eyebrow}</Badge>
-        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+        <h2
+          className="font-heading text-3xl font-extrabold sm:text-4xl"
+          style={{ color: 'var(--text-primary)' }}
+        >
           {labels.title}
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <p className="text-sm sm:text-base opacity-90" style={{ color: 'var(--text-secondary)' }}>
           {labels.subtitle}
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-4">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <h3 className="font-heading text-base font-bold" style={{ color: 'var(--text-primary)' }}>
             {labels.infoTitle}
           </h3>
           {contactCards.map((item) => {
@@ -67,17 +70,31 @@ export function ContactView({
                         target={item.href.startsWith('http') ? '_blank' : undefined}
                         rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
                         aria-label={item.label}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+                        style={{
+                          borderRadius: 'var(--radius-button)',
+                          backgroundColor:
+                            'color-mix(in srgb, var(--accent-primary) 20%, transparent)',
+                          color: 'var(--accent-secondary)',
+                        }}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center hover:brightness-125 theme-transition"
                       >
                         <Icon className="h-5 w-5" />
                       </a>
                     ) : (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                      <div
+                        style={{
+                          borderRadius: 'var(--radius-button)',
+                          backgroundColor:
+                            'color-mix(in srgb, var(--accent-primary) 20%, transparent)',
+                          color: 'var(--accent-secondary)',
+                        }}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center"
+                      >
                         <Icon className="h-5 w-5" />
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium opacity-80" style={{ color: 'var(--text-secondary)' }}>
                         {item.label}
                       </p>
                       {item.href ? (
@@ -86,12 +103,13 @@ export function ContactView({
                           target={item.href.startsWith('http') ? '_blank' : undefined}
                           rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
                           dir="ltr"
-                          className="block truncate text-sm font-bold text-slate-900 dark:text-white hover:text-cyan-500 transition-colors"
+                          style={{ color: 'var(--text-primary)' }}
+                          className="block truncate text-sm font-bold hover:brightness-125 theme-transition"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                        <p className="truncate text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                           {item.value}
                         </p>
                       )}
@@ -102,7 +120,11 @@ export function ContactView({
                       type="button"
                       onClick={() => onCopy(item.value)}
                       aria-label="Copy"
-                      className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-500 transition-colors cursor-pointer"
+                      style={{
+                        borderRadius: 'var(--radius-button)',
+                        color: 'var(--text-secondary)',
+                      }}
+                      className="p-2 hover:brightness-125 theme-transition cursor-pointer"
                     >
                       <Copy className="h-4 w-4" />
                     </button>
@@ -113,13 +135,20 @@ export function ContactView({
           })}
 
           {onOpenLiveChat && (
-            <Card className="p-4 border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-transparent to-indigo-500/10">
+            <Card
+              className="p-4"
+              style={{
+                borderColor: 'var(--accent-primary)',
+                background:
+                  'linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 16%, transparent), color-mix(in srgb, var(--bg-surface) 38%, transparent))',
+              }}
+            >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                  <p className="font-heading text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                     {labels.liveChatTitle}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-xs opacity-90" style={{ color: 'var(--text-secondary)' }}>
                     {labels.liveChatSub}
                   </p>
                 </div>

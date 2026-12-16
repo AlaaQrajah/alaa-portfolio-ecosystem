@@ -10,7 +10,14 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
     <Modal isOpen={isOpen} onClose={onClose} title={project.title} maxWidth="max-w-2xl">
       <div className="space-y-6">
         {project.imageUrl && (
-          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+          <div
+            className="overflow-hidden border"
+            style={{
+              borderRadius: 'var(--radius-button)',
+              borderColor: 'var(--card-border)',
+              backgroundColor: 'var(--bg-primary)',
+            }}
+          >
             <img
               src={project.imageUrl}
               alt={project.title}
@@ -30,22 +37,32 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
           {project.featured && <Badge variant="indigo">{labels.featuredBadge}</Badge>}
         </div>
 
-        <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        <p
+          className="text-sm sm:text-base leading-relaxed opacity-90"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           {project.longDescription || project.description}
         </p>
 
         {project.highlights?.length > 0 && (
-          <div className="space-y-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+          <div className="theme-surface-soft space-y-3 p-4">
+            <h4
+              className="text-xs font-bold uppercase tracking-wider"
+              style={{ color: 'var(--text-primary)' }}
+            >
               {labels.highlightsTitle}
             </h4>
             <ul className="space-y-2">
               {project.highlights.map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300"
+                  className="flex items-start gap-2.5 text-sm"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    style={{ color: 'var(--accent-secondary)' }}
+                  />
                   <span>{item}</span>
                 </li>
               ))}
@@ -54,7 +71,10 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
         )}
 
         <div className="space-y-2.5">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+          <h4
+            className="text-xs font-bold uppercase tracking-wider"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {labels.techStackTitle}
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -66,7 +86,10 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+        <div
+          className="flex flex-wrap items-center gap-3 border-t pt-4"
+          style={{ borderColor: 'var(--card-border)' }}
+        >
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noreferrer">
               <Button size="md">

@@ -26,6 +26,16 @@ export const translations = {
       codeCardTitle: 'developer.profile.json',
       codeStackLabel: 'Primary Stack',
     },
+    themeStudio: {
+      title: 'Display Settings',
+      openLabel: 'Open Display Settings',
+      modeLabel: 'Display Mode',
+      colorLabel: 'Primary Color',
+      defaultBtn: 'Default',
+      classicDark: 'Dark',
+      classicLight: 'Light',
+      resetBtn: 'Reset to Default',
+    },
     about: {
       eyebrow: 'About Me',
       title: 'Engineering Clean Interfaces & Scalable Web Architecture',
@@ -273,6 +283,16 @@ export const translations = {
       scrollDown: 'مرر للأسفل للاستكشاف',
       codeCardTitle: 'ملف_المطور.json',
       codeStackLabel: 'التقنيات الأساسية',
+    },
+    themeStudio: {
+      title: 'إعدادات العرض',
+      openLabel: 'فتح إعدادات العرض',
+      modeLabel: 'وضع العرض',
+      colorLabel: 'اللون الرئيسي',
+      defaultBtn: 'الافتراضي',
+      classicDark: 'داكن',
+      classicLight: 'فاتح',
+      resetBtn: 'إعادة الضبط للافتراضي',
     },
     about: {
       eyebrow: 'نبذة عني',

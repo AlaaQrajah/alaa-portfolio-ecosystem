@@ -1,3 +1,5 @@
+import { resolveActiveThemeSpec } from '../entities/ThemeEntity.js';
+
 export const DEFAULT_CRISP_WEBSITE_ID = '04f9cc01-d113-43e4-b5bc-a1e11a139934';
 const CRISP_SCRIPT_ID = 'crisp-chat-sdk';
 const CRISP_SCRIPT_SRC = 'https://client.crisp.chat/l.js';
@@ -27,9 +29,10 @@ export function setCrispLocale(lang = 'en') {
   window.$crisp.push(['config', 'locale', lang === 'ar' ? 'ar' : 'en']);
 }
 
-export function setCrispTheme(theme = 'dark') {
+export function setCrispTheme(themeId = 'default', mode = 'dark') {
   if (typeof window === 'undefined' || !Array.isArray(window.$crisp)) return;
-  window.$crisp.push(['config', 'color:theme', theme === 'dark' ? 'blue_grey' : 'blue']);
+  const theme = resolveActiveThemeSpec(themeId, mode);
+  window.$crisp.push(['config', 'color:theme', theme.crispColor || 'blue']);
 }
 
 export function openCrispChat() {

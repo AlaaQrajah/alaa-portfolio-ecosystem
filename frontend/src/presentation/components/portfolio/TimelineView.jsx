@@ -28,10 +28,13 @@ export function TimelineView({
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-12">
         <div className="max-w-2xl space-y-2">
           <Badge variant="indigo">{labels.eyebrow}</Badge>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+          <h2
+            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {labels.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base opacity-90" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
@@ -44,10 +47,15 @@ export function TimelineView({
         />
       </div>
 
-      <motion.div
-        layout
-        className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:start-5 before:w-0.5 before:bg-gradient-to-b before:from-cyan-500 before:via-indigo-500 before:to-transparent"
-      >
+      <motion.div layout className="relative space-y-6">
+        <div
+          aria-hidden="true"
+          className="absolute top-2 bottom-2 start-5 w-0.5"
+          style={{
+            background:
+              'linear-gradient(180deg, var(--accent-secondary), var(--accent-primary), transparent)',
+          }}
+        />
         <AnimatePresence mode="popLayout">
           {items.map((item, idx) => {
             const Icon = typeIcons[item.type] || Briefcase;
@@ -61,7 +69,15 @@ export function TimelineView({
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
                 className="relative ps-14"
               >
-                <div className="absolute start-0 top-5 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/30 bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-md">
+                <div
+                  className="absolute start-0 top-5 flex h-10 w-10 items-center justify-center border shadow-md theme-transition"
+                  style={{
+                    borderRadius: 'var(--radius-button)',
+                    borderColor: 'var(--card-border)',
+                    backgroundColor: 'var(--bg-primary)',
+                    color: 'var(--accent-secondary)',
+                  }}
+                >
                   <Icon className="h-4 w-4" />
                 </div>
 
@@ -71,30 +87,39 @@ export function TimelineView({
                       <Badge variant={typeVariants[item.type] || 'default'}>
                         {item.typeLabel}
                       </Badge>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                        <Calendar className="h-3.5 w-3.5 text-cyan-500" />
+                      <span
+                        className="inline-flex items-center gap-1.5 text-xs font-medium"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <Calendar className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
                         {item.period}
                       </span>
                     </div>
 
                     {item.location && (
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                        <MapPin className="h-3.5 w-3.5 text-indigo-500" />
+                      <span
+                        className="inline-flex items-center gap-1 text-xs"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <MapPin className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
                         {item.location}
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h3
+                      className="font-heading text-lg font-bold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
                       {item.title}
                     </h3>
-                    <p className="text-sm font-semibold text-cyan-600 dark:text-cyan-400">
+                    <p className="text-sm font-semibold" style={{ color: 'var(--accent-secondary)' }}>
                       {item.organization}
                     </p>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-sm leading-relaxed opacity-90" style={{ color: 'var(--text-secondary)' }}>
                     {item.description}
                   </p>
 

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   PhoneNumber,
   resolveLocalizedText,
-  useAppStore,
   useProfile,
 } from '../../core/index.js';
 import { publicNavLinks } from '../config/navLinks.js';
@@ -18,9 +17,7 @@ function getNestedValue(obj, path) {
 }
 
 export function ThemeTogglePresenter() {
-  const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
-  return <ThemeToggle theme={theme} onToggle={toggleTheme} />;
+  return <ThemeToggle />;
 }
 
 export function LanguageTogglePresenter() {
@@ -30,8 +27,6 @@ export function LanguageTogglePresenter() {
 
 export function NavbarPresenter() {
   const { lang, t, toggleLang } = useDirection();
-  const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
   const { data: profile } = useProfile();
   const [activeSection, setActiveSection] = useState('hero');
 
@@ -75,8 +70,6 @@ export function NavbarPresenter() {
       downloadCvLabel={t.nav.downloadCv}
       dashboardLabel={t.nav.dashboard}
       skipToContentLabel={t.nav.skipToContent}
-      theme={theme}
-      onToggleTheme={toggleTheme}
       lang={lang}
       onToggleLang={toggleLang}
     />

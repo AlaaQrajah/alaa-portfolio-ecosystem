@@ -62,11 +62,17 @@ export function HeroView({
         >
           <div className="flex flex-wrap items-center gap-3">
             <Badge variant="cyan" className="py-1.5 px-3.5 text-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span
+                className="h-2 w-2 rounded-full animate-pulse"
+                style={{ backgroundColor: 'var(--accent-secondary)' }}
+              />
               {availability}
             </Badge>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-cyan-500" />
+            <span
+              className="inline-flex items-center gap-1.5 text-xs font-medium"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <MapPin className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
               {location}
             </span>
           </div>
@@ -74,28 +80,45 @@ export function HeroView({
           <div className="flex items-center gap-4">
             {avatarUrl && (
               <div className="relative shrink-0">
-                <div className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 opacity-80 blur-[2px]" />
+                <div
+                  className="absolute -inset-0.5 rounded-full opacity-80 blur-[3px]"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+                  }}
+                />
                 <img
                   src={avatarUrl}
                   alt={name || englishName}
-                  className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-lg"
+                  className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 shadow-lg"
+                  style={{ borderColor: 'var(--text-primary)' }}
                 />
               </div>
             )}
             <div className="space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+              <p
+                className="text-sm font-semibold uppercase tracking-widest"
+                style={{ color: 'var(--accent-secondary)' }}
+              >
                 {labels.greeting}
               </p>
-              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.15]">
+              <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15]">
                 <span className="gradient-text">{name}</span>
               </h1>
             </div>
           </div>
-          <h2 className="text-xl font-bold text-slate-700 dark:text-slate-200 sm:text-2xl">
+
+          <h2
+            className="font-heading text-xl font-bold sm:text-2xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {title}
           </h2>
 
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+          <p
+            className="max-w-2xl text-base leading-relaxed sm:text-lg opacity-90"
+            style={{ color: 'var(--text-secondary)' }}
+          >
             {summary}
           </p>
 
@@ -109,7 +132,7 @@ export function HeroView({
 
             <a href={cvUrl} download>
               <Button variant="secondary" size="lg">
-                <Download className="h-4 w-4 text-cyan-500" />
+                <Download className="h-4 w-4" style={{ color: 'var(--accent-secondary)' }} />
                 <span>{labels.downloadCv}</span>
               </Button>
             </a>
@@ -126,7 +149,13 @@ export function HeroView({
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-cyan-500 hover:text-cyan-500 transition-colors"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                borderColor: 'var(--card-border)',
+                backgroundColor: 'color-mix(in srgb, var(--bg-surface) 38%, var(--bg-primary))',
+                color: 'var(--text-primary)',
+              }}
+              className="inline-flex h-12 w-12 items-center justify-center border hover:brightness-125 theme-transition"
             >
               <Github className="h-5 w-5" />
             </a>
@@ -146,67 +175,117 @@ export function HeroView({
             style={{ rotateX, rotateY }}
             className="relative"
           >
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500/30 via-blue-500/30 to-indigo-500/30 blur-xl opacity-75" />
-            <div className="relative glass-card rounded-3xl overflow-hidden border border-slate-200/90 dark:border-cyan-400/20">
-              <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/90 bg-slate-100/80 dark:bg-slate-950/70 px-5 py-3.5">
+            <div
+              className="absolute -inset-1 blur-xl opacity-75 theme-transition"
+              style={{
+                borderRadius: 'var(--radius-card)',
+                background:
+                  'linear-gradient(135deg, var(--ambient-glow-color), color-mix(in srgb, var(--accent-secondary) 28%, transparent))',
+              }}
+            />
+            <div
+              className="relative glass-card overflow-hidden"
+              style={{ borderColor: 'var(--card-border)' }}
+            >
+              <div
+                className="flex items-center justify-between border-b px-5 py-3.5"
+                style={{
+                  borderColor: 'var(--card-border)',
+                  backgroundColor: 'color-mix(in srgb, var(--bg-primary) 75%, transparent)',
+                }}
+              >
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-rose-400" />
-                  <span className="h-3 w-3 rounded-full bg-amber-400" />
-                  <span className="h-3 w-3 rounded-full bg-emerald-400" />
+                  <span
+                    className="h-3 w-3 rounded-full"
+                    style={{ backgroundColor: 'var(--accent-primary)' }}
+                  />
+                  <span
+                    className="h-3 w-3 rounded-full"
+                    style={{ backgroundColor: 'var(--accent-secondary)' }}
+                  />
+                  <span
+                    className="h-3 w-3 rounded-full"
+                    style={{ backgroundColor: 'var(--text-primary)', opacity: 0.85 }}
+                  />
                 </div>
-                <span className="flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  <Terminal className="h-3.5 w-3.5 text-cyan-500" />
+                <span
+                  className="flex items-center gap-1.5 font-mono text-xs"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
                   {labels.codeCardTitle}
                 </span>
               </div>
 
-              <div dir="ltr" className="p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-left">
-                <p className="text-slate-400">{'{'}</p>
+              <div
+                dir="ltr"
+                className="p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-left"
+              >
+                <p style={{ color: 'var(--text-secondary)' }}>{'{'}</p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"architect"</span>
-                  <span className="text-slate-400">: </span>
-                  <span className="text-emerald-600 dark:text-emerald-400">"{englishName}"</span>
-                  <span className="text-slate-400">,</span>
+                  <span style={{ color: 'var(--accent-secondary)' }}>"architect"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: </span>
+                  <span style={{ color: 'var(--text-primary)' }}>"{englishName}"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>,</span>
                 </p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"focus"</span>
-                  <span className="text-slate-400">: </span>
-                  <span className="text-amber-600 dark:text-amber-300">"React.js &amp; Clean Architecture"</span>
-                  <span className="text-slate-400">,</span>
+                  <span style={{ color: 'var(--accent-secondary)' }}>"focus"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: </span>
+                  <span style={{ color: 'var(--text-primary)' }}>"React.js &amp; Clean Architecture"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>,</span>
                 </p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"degree"</span>
-                  <span className="text-slate-400">: </span>
-                  <span className="text-indigo-600 dark:text-indigo-300">"Informatics Engineering"</span>
-                  <span className="text-slate-400">,</span>
+                  <span style={{ color: 'var(--accent-secondary)' }}>"degree"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: </span>
+                  <span style={{ color: 'var(--text-primary)' }}>"Informatics Engineering"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>,</span>
                 </p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"stack"</span>
-                  <span className="text-slate-400">: [</span>
-                  <span className="text-sky-600 dark:text-sky-300">"React", "Tailwind", "Next.js", "MongoDB"</span>
-                  <span className="text-slate-400">],</span>
+                  <span style={{ color: 'var(--accent-secondary)' }}>"stack"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: [</span>
+                  <span style={{ color: 'var(--text-primary)' }}>
+                    "React", "Tailwind", "Next.js", "MongoDB"
+                  </span>
+                  <span style={{ color: 'var(--text-secondary)' }}>],</span>
                 </p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"bilingual"</span>
-                  <span className="text-slate-400">: [</span>
-                  <span className="text-emerald-600 dark:text-emerald-400">"AR (RTL)", "EN (LTR)"</span>
-                  <span className="text-slate-400">],</span>
+                  <span style={{ color: 'var(--accent-secondary)' }}>"bilingual"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: [</span>
+                  <span style={{ color: 'var(--text-primary)' }}>"AR (RTL)", "EN (LTR)"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>],</span>
                 </p>
                 <p className="ps-4">
-                  <span className="text-cyan-600 dark:text-cyan-400">"openToWork"</span>
-                  <span className="text-slate-400">: </span>
-                  <span className="text-purple-600 dark:text-purple-400 font-semibold">true</span>
-                  <span className="ms-1 inline-block h-4 w-2 align-middle bg-cyan-400 animate-pulse" />
+                  <span style={{ color: 'var(--accent-secondary)' }}>"openToWork"</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>: </span>
+                  <span className="font-semibold" style={{ color: 'var(--accent-secondary)' }}>
+                    true
+                  </span>
+                  <span
+                    className="ms-1 inline-block h-4 w-2 align-middle animate-pulse"
+                    style={{ backgroundColor: 'var(--accent-secondary)' }}
+                  />
                 </p>
-                <p className="text-slate-400">{'}'}</p>
+                <p style={{ color: 'var(--text-secondary)' }}>{'}'}</p>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/50 px-5 py-3 text-xs">
-                <span className="flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-                  <Code2 className="h-4 w-4 text-cyan-500" />
+              <div
+                className="flex items-center justify-between border-t px-5 py-3 text-xs"
+                style={{
+                  borderColor: 'var(--card-border)',
+                  backgroundColor: 'color-mix(in srgb, var(--bg-primary) 72%, transparent)',
+                }}
+              >
+                <span
+                  className="flex items-center gap-1.5 font-medium"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <Code2 className="h-4 w-4" style={{ color: 'var(--accent-secondary)' }} />
                   {labels.codeStackLabel}
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+                <span
+                  className="inline-flex items-center gap-1 font-semibold"
+                  style={{ color: 'var(--accent-secondary)' }}
+                >
                   <Sparkles className="h-3.5 w-3.5" />
                   Clean UI Craft
                 </span>
@@ -223,7 +302,8 @@ export function HeroView({
       <div className="mt-6 hidden justify-center sm:flex">
         <a
           href="#about"
-          className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-cyan-500 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-medium hover:brightness-125 theme-transition"
+          style={{ color: 'var(--text-secondary)' }}
         >
           <span>{labels.scrollDown}</span>
           <ArrowDown className="h-3.5 w-3.5 animate-bounce" />

@@ -27,9 +27,15 @@ export function TechMarquee() {
           return (
             <div
               key={`${item.name}-${idx}`}
-              className="mx-2 inline-flex items-center gap-2 rounded-full border border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm backdrop-blur-md"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                borderColor: 'var(--card-border)',
+                backgroundColor: 'color-mix(in srgb, var(--bg-surface) 38%, var(--bg-primary))',
+                color: 'var(--text-primary)',
+              }}
+              className="mx-2 inline-flex items-center gap-2 border px-4 py-2 text-xs font-semibold shadow-sm backdrop-blur-md theme-transition"
             >
-              <Icon className="h-3.5 w-3.5 text-cyan-500" />
+              <Icon className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
               <span>{item.name}</span>
             </div>
           );

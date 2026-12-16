@@ -17,6 +17,7 @@ import { useDirection } from '../../presenters/useDirection.js';
 export function CrispChat({ websiteId }) {
   const { lang } = useDirection();
   const theme = useAppStore((s) => s.theme);
+  const mode = useAppStore((s) => s.mode);
   const resolvedId =
     websiteId || import.meta.env.VITE_CRISP_WEBSITE_ID || DEFAULT_CRISP_WEBSITE_ID;
 
@@ -29,8 +30,8 @@ export function CrispChat({ websiteId }) {
   }, [lang]);
 
   useEffect(() => {
-    setCrispTheme(theme);
-  }, [theme]);
+    setCrispTheme(theme, mode);
+  }, [theme, mode]);
 
   return null;
 }

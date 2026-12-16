@@ -1,24 +1,41 @@
 import { forwardRef } from 'react';
 import { cn } from '../../lib/utils';
 
-const variantStyles = {
-  primary:
-    'bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:brightness-110 active:scale-[0.98]',
-  secondary:
-    'bg-slate-900/5 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-900/10 dark:hover:bg-slate-700/80',
-  outline:
-    'border border-cyan-500/40 dark:border-cyan-400/30 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/10',
-  ghost:
-    'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70',
-  danger:
-    'bg-rose-600 text-white hover:bg-rose-500 shadow-lg shadow-rose-500/20',
+const sizeStyles = {
+  sm: 'h-9 px-3.5 text-xs gap-1.5',
+  md: 'h-11 px-5 text-sm gap-2',
+  lg: 'h-12 px-6 text-base gap-2.5',
+  icon: 'h-10 w-10 justify-center',
 };
 
-const sizeStyles = {
-  sm: 'h-9 px-3.5 text-xs rounded-lg gap-1.5',
-  md: 'h-11 px-5 text-sm rounded-xl gap-2',
-  lg: 'h-12 px-6 text-base rounded-xl gap-2.5',
-  icon: 'h-10 w-10 rounded-xl justify-center',
+const variantStyleObjects = {
+  primary: {
+    background:
+      'var(--btn-bg, linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)))',
+    color: 'var(--btn-text)',
+    border: '1px solid color-mix(in srgb, var(--accent-secondary) 45%, transparent)',
+    boxShadow: '0 10px 26px -10px var(--ambient-glow-color)',
+  },
+  secondary: {
+    backgroundColor: 'color-mix(in srgb, var(--bg-surface) 42%, var(--bg-primary))',
+    color: 'var(--text-primary)',
+    border: '1px solid var(--card-border)',
+  },
+  outline: {
+    backgroundColor: 'color-mix(in srgb, var(--accent-primary) 10%, transparent)',
+    color: 'var(--accent-secondary)',
+    border: '1px solid color-mix(in srgb, var(--accent-secondary) 45%, transparent)',
+  },
+  ghost: {
+    backgroundColor: 'transparent',
+    color: 'var(--text-secondary)',
+    border: '1px solid transparent',
+  },
+  danger: {
+    backgroundColor: '#e11d48',
+    color: '#ffffff',
+    border: '1px solid transparent',
+  },
 };
 
 export const Button = forwardRef(function Button(
@@ -29,6 +46,7 @@ export const Button = forwardRef(function Button(
     isLoading = false,
     disabled,
     type = 'button',
+    style,
     children,
     ...props
   },
@@ -39,9 +57,13 @@ export const Button = forwardRef(function Button(
       ref={ref}
       type={type}
       disabled={disabled || isLoading}
+      style={{
+        borderRadius: 'var(--radius-button)',
+        ...(variantStyleObjects[variant] || variantStyleObjects.primary),
+        ...style,
+      }}
       className={cn(
-        'inline-flex items-center justify-center font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 disabled:opacity-50 disabled:pointer-events-none cursor-pointer',
-        variantStyles[variant] || variantStyles.primary,
+        'inline-flex items-center justify-center font-semibold theme-transition hover:brightness-110 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-themeAccent/50 disabled:opacity-50 disabled:pointer-events-none cursor-pointer',
         sizeStyles[size] || sizeStyles.md,
         className
       )}

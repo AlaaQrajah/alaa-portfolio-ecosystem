@@ -32,25 +32,40 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-2xl'
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.2 }}
+            style={{
+              borderRadius: 'var(--radius-card)',
+              borderColor: 'var(--card-border)',
+              backgroundColor: 'color-mix(in srgb, var(--bg-surface) 30%, var(--bg-primary))',
+              color: 'var(--text-primary)',
+            }}
             className={cn(
-              'relative z-10 w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900 p-6 shadow-2xl',
+              'relative z-10 w-full max-h-[90vh] overflow-y-auto border p-6 shadow-2xl backdrop-blur-xl',
               maxWidth
             )}
           >
-            <div className="mb-5 flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
+            <div
+              className="mb-5 flex items-center justify-between gap-4 border-b pb-4"
+              style={{ borderColor: 'var(--card-border)' }}
+            >
+              <h3 className="font-heading text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                {title}
+              </h3>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
+                style={{
+                  borderRadius: 'var(--radius-button)',
+                  color: 'var(--text-secondary)',
+                }}
+                className="p-1.5 hover:brightness-125 theme-transition cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

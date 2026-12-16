@@ -5,7 +5,6 @@ import Badge from '../ui/Badge.jsx';
 import CountUpStat from '../ui/CountUpStat.jsx';
 
 const statIcons = [Briefcase, Code, Award, GraduationCap];
-const statColors = ['text-cyan-500', 'text-blue-500', 'text-indigo-500', 'text-emerald-500'];
 
 export function AboutBentoView({ summary, location, stats = [], labels }) {
   return (
@@ -18,7 +17,10 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
         className="mb-10 max-w-2xl space-y-2"
       >
         <Badge variant="indigo">{labels.eyebrow}</Badge>
-        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+        <h2
+          className="font-heading text-3xl font-extrabold sm:text-4xl"
+          style={{ color: 'var(--text-primary)' }}
+        >
           {labels.title}
         </h2>
       </motion.div>
@@ -26,13 +28,23 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
       <div className="grid gap-6 md:grid-cols-12">
         <Card hoverable className="md:col-span-7 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+            <div
+              className="inline-flex h-11 w-11 items-center justify-center"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 20%, transparent)',
+                color: 'var(--accent-secondary)',
+              }}
+            >
               <Code className="h-5 w-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="font-heading text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
               {labels.bioTitle}
             </h3>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p
+              className="text-sm sm:text-base leading-relaxed opacity-90"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               {summary}
             </p>
           </div>
@@ -43,13 +55,21 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
               return (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3.5"
+                  className="theme-surface-soft p-3.5 theme-transition"
                 >
-                  <Icon className={`h-4 w-4 ${statColors[idx % statColors.length]} mb-2`} />
-                  <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                  <Icon
+                    className="h-4 w-4 mb-2"
+                    style={{
+                      color: idx % 2 === 0 ? 'var(--accent-secondary)' : 'var(--accent-primary)',
+                    }}
+                  />
+                  <p
+                    className="font-heading text-2xl font-extrabold"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
                     <CountUpStat value={item.value} />
                   </p>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
                     {item.label}
                   </p>
                 </div>
@@ -62,20 +82,35 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
           <Card hoverable className="space-y-4">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                <p
+                  className="text-xs font-semibold uppercase tracking-wider"
+                  style={{ color: 'var(--accent-secondary)' }}
+                >
                   {labels.locationTitle}
                 </p>
-                <p className="text-lg font-bold text-slate-900 dark:text-white">{location}</p>
+                <p className="font-heading text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                  {location}
+                </p>
               </div>
-              <div className="rounded-xl bg-cyan-500/10 p-2.5 text-cyan-500">
+              <div
+                className="p-2.5"
+                style={{
+                  borderRadius: 'var(--radius-button)',
+                  backgroundColor: 'color-mix(in srgb, var(--accent-primary) 20%, transparent)',
+                  color: 'var(--accent-secondary)',
+                }}
+              >
                 <MapPin className="h-5 w-5" />
               </div>
             </div>
-            <div className="border-t border-slate-200/80 dark:border-slate-800 pt-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <div className="border-t pt-3" style={{ borderColor: 'var(--card-border)' }}>
+              <p
+                className="text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--accent-secondary)' }}
+              >
                 {labels.educationTitle}
               </p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm opacity-90" style={{ color: 'var(--text-secondary)' }}>
                 {labels.educationDesc}
               </p>
             </div>
@@ -83,20 +118,20 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
 
           <Card hoverable className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="font-heading text-base font-bold" style={{ color: 'var(--text-primary)' }}>
                 {labels.languagesTitle}
               </h3>
-              <Globe2 className="h-5 w-5 text-indigo-500" />
+              <Globe2 className="h-5 w-5" style={{ color: 'var(--accent-secondary)' }} />
             </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-950/60 px-4 py-2.5 border border-slate-200/70 dark:border-slate-800">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="theme-surface-soft flex items-center justify-between px-4 py-2.5">
+                <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                   {labels.arabicLabel}
                 </span>
                 <Badge variant="emerald">{labels.arabicLevel}</Badge>
               </div>
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-950/60 px-4 py-2.5 border border-slate-200/70 dark:border-slate-800">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="theme-surface-soft flex items-center justify-between px-4 py-2.5">
+                <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                   {labels.englishLabel}
                 </span>
                 <Badge variant="cyan">{labels.englishLevel}</Badge>

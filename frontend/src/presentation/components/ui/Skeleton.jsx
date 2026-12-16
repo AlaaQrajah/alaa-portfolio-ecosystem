@@ -3,10 +3,11 @@ import { cn } from '../../lib/utils';
 export function Skeleton({ className }) {
   return (
     <div
-      className={cn(
-        'animate-pulse rounded-xl bg-slate-200/80 dark:bg-slate-800/70',
-        className
-      )}
+      style={{
+        borderRadius: 'var(--radius-button)',
+        backgroundColor: 'color-mix(in srgb, var(--bg-surface) 50%, var(--bg-primary))',
+      }}
+      className={cn('animate-pulse', className)}
     />
   );
 }
