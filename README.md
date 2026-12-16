@@ -11,26 +11,32 @@ Production-grade **Bilingual (Arabic RTL / English LTR)** Personal Portfolio Eco
 ## Local Development
 
 ### 1. Install dependencies for all 3 apps
+
 ```bash
 npm run install:all
 ```
 
 ### 2. Configure environment variables
+
 Copy `.env.example` to `.env` (already pre-configured for local dev):
+
 - `backend/.env`: `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `FRONTEND_URL`, `DASHBOARD_URL`
 - `frontend/.env`: `VITE_API_URL=http://localhost:5000/api`, `VITE_DASHBOARD_URL=http://localhost:5174`
 - `dashboard/.env`: `VITE_API_URL=http://localhost:5000/api`, `VITE_PORTFOLIO_URL=http://localhost:5173`
 
 ### 3. Seed MongoDB & Launch all 3 servers together
+
 ```bash
 npm run seed
 npm run dev
 ```
+
 - **Public Portfolio:** `http://localhost:5173`
 - **Admin Dashboard:** `http://localhost:5174` (routes: `/`, `/login`, `/projects`, `/skills`, `/experience`, `/messages`, `/profile`)
 - **Headless API:** `http://localhost:5000/api`
 
 ### 4. Run Clean Architecture Core Unit Tests
+
 ```bash
 npm run test:core
 ```
