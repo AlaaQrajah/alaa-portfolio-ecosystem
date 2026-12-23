@@ -398,8 +398,16 @@ html[dir='rtl'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  .animate-marquee,
+  .animate-aurora,
+  .animate-meteor-effect,
+  .animate-first,
+  .animate-second,
+  .animate-third,
+  .animate-fourth,
+  .animate-fifth,
+  .animate-scroll {
+    animation: none !important;
   }
 }
 
@@ -420,4 +428,10 @@ html[dir='rtl'] {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-secondary);
+}
+
+body.theme-studio-open .crisp-client {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
 }

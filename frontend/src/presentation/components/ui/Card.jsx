@@ -1,12 +1,20 @@
 import { useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
+import CanvasRevealOverlay from './effects/CanvasRevealEffect.jsx';
 
-export function Card({ className, children, hoverable = false, style, ...props }) {
+export function Card({
+  className,
+  children,
+  hoverable = false,
+  revealOnHover = false,
+  style,
+  ...props
+}) {
   const cardRef = useRef(null);
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
 
   const handleMouseMove = (e) => {
-    if (!hoverable || !cardRef.current) return;
+    if ((!hoverable && !revealOnHover) || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setSpotlight({
       x: e.clientX - rect.left,
@@ -16,7 +24,7 @@ export function Card({ className, children, hoverable = false, style, ...props }
   };
 
   const handleMouseLeave = () => {
-    if (!hoverable) return;
+    if (!hoverable && !revealOnHover) return;
     setSpotlight((prev) => ({ ...prev, active: false }));
   };
 
@@ -45,6 +53,7 @@ export function Card({ className, children, hoverable = false, style, ...props }
           }}
         />
       )}
+      {revealOnHover && <CanvasRevealOverlay active={spotlight.active} data-spotlight="true" />}
       {children}
     </div>
   );

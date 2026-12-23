@@ -40,10 +40,10 @@ export function ExperienceCrudView({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="font-heading text-2xl font-extrabold gradient-text">
             {labels.title}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
@@ -64,12 +64,21 @@ export function ExperienceCrudView({
         <form onSubmit={handleSubmit(onSubmitForm)} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              <label
+                className="block text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--text-secondary)' }}
+              >
                 {labels.fields.type}
               </label>
               <select
                 {...register('type')}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-950/60 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100"
+                style={{
+                  borderRadius: 'var(--radius-button)',
+                  borderColor: 'var(--card-border)',
+                  backgroundColor: 'color-mix(in srgb, var(--bg-surface) 24%, var(--bg-primary))',
+                  color: 'var(--text-primary)',
+                }}
+                className="w-full border px-4 py-2.5 text-sm"
               >
                 <option value="work">Work Experience</option>
                 <option value="education">Education</option>
@@ -139,16 +148,23 @@ export function ExperienceCrudView({
 
           <Input label={labels.fields.technologies} {...register('technologiesText')} />
 
-          <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+          <label
+            className="flex items-center gap-2.5 text-sm font-medium cursor-pointer"
+            style={{ color: 'var(--text-primary)' }}
+          >
             <input
               type="checkbox"
               {...register('current')}
-              className="h-4 w-4 rounded border-slate-300 text-cyan-500 focus:ring-cyan-500"
+              className="h-4 w-4 rounded"
+              style={{ accentColor: 'var(--accent-primary)' }}
             />
             <span>{labels.fields.current}</span>
           </label>
 
-          <div className="flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <div
+            className="flex justify-end gap-3 border-t pt-4"
+            style={{ borderColor: 'var(--card-border)' }}
+          >
             <Button variant="ghost" onClick={onCloseModal}>
               {commonLabels.cancel}
             </Button>

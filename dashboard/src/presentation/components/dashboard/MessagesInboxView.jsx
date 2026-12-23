@@ -24,10 +24,10 @@ export function MessagesInboxView({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="font-heading text-2xl font-extrabold gradient-text">
             {labels.title}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
@@ -66,9 +66,13 @@ export function MessagesInboxView({
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5 p-3 space-y-2 max-h-[540px] overflow-y-auto">
           {isLoading ? (
-            <p className="py-12 text-center text-sm text-slate-500">Loading messages...</p>
+            <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Loading messages...
+            </p>
           ) : messages.length === 0 ? (
-            <p className="py-12 text-center text-sm text-slate-500">{noDataText}</p>
+            <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+              {noDataText}
+            </p>
           ) : (
             messages.map((msg) => {
               const isSelected = activeMessage?._id === msg._id;
@@ -77,25 +81,38 @@ export function MessagesInboxView({
                   key={msg._id}
                   type="button"
                   onClick={() => onSelectMessage(msg._id)}
+                  style={{
+                    borderRadius: 'var(--radius-button)',
+                    borderColor: isSelected ? 'var(--accent-primary)' : 'transparent',
+                    backgroundColor: isSelected
+                      ? 'color-mix(in srgb, var(--accent-primary) 16%, transparent)'
+                      : 'transparent',
+                  }}
                   className={cn(
-                    'w-full text-start rounded-xl border p-3.5 transition-all cursor-pointer',
-                    isSelected
-                      ? 'border-cyan-500/50 bg-cyan-500/10'
-                      : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    'w-full text-start border p-3.5 theme-transition hover:bg-white/[0.04] cursor-pointer'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                    <span
+                      className="font-bold text-sm truncate"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
                       {msg.name}
                     </span>
                     {!msg.isRead && (
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-cyan-500" />
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: 'var(--accent-secondary)' }}
+                      />
                     )}
                   </div>
-                  <p className="mt-1 text-xs font-semibold text-cyan-600 dark:text-cyan-400 truncate">
+                  <p
+                    className="mt-1 text-xs font-semibold truncate"
+                    style={{ color: 'var(--accent-secondary)' }}
+                  >
                     {msg.subject}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs opacity-80" style={{ color: 'var(--text-secondary)' }}>
                     {formatRelative(msg.createdAt)}
                   </p>
                 </button>
@@ -106,33 +123,43 @@ export function MessagesInboxView({
 
         <Card className="lg:col-span-7 flex flex-col justify-between min-h-[340px]">
           {!activeMessage ? (
-            <div className="flex flex-1 flex-col items-center justify-center text-center text-slate-400 py-12">
+            <div
+              className="flex flex-1 flex-col items-center justify-center text-center py-12 opacity-75"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               <Mail className="h-10 w-10 mb-3 opacity-50" />
               <p className="text-sm">{labels.selectPrompt}</p>
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div
+                className="flex flex-wrap items-start justify-between gap-4 border-b pb-4"
+                style={{ borderColor: 'var(--card-border)' }}
+              >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    <h2
+                      className="font-heading text-xl font-bold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
                       {activeMessage.subject}
                     </h2>
                     <Badge variant={activeMessage.isRead ? 'default' : 'cyan'}>
                       {activeMessage.isRead ? 'Read' : 'New'}
                     </Badge>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
                     {activeMessage.name} &bull;{' '}
                     <a
                       href={`mailto:${activeMessage.email}`}
                       dir="ltr"
-                      className="text-cyan-600 dark:text-cyan-400 hover:underline"
+                      style={{ color: 'var(--accent-secondary)' }}
+                      className="hover:underline"
                     >
                       {activeMessage.email}
                     </a>
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs opacity-75" style={{ color: 'var(--text-secondary)' }}>
                     {formatReadable(activeMessage.createdAt)}
                   </p>
                 </div>
@@ -165,7 +192,10 @@ export function MessagesInboxView({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-wrap">
+              <div
+                className="theme-surface-soft p-5 text-sm sm:text-base leading-relaxed whitespace-pre-wrap"
+                style={{ color: 'var(--text-primary)' }}
+              >
                 {activeMessage.message}
               </div>
             </div>

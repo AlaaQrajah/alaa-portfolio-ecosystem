@@ -8,10 +8,10 @@ export function AnimatedTabs({
   layoutId = 'animated-tab-pill',
   size = 'md',
 }) {
-  const paddingClass = size === 'sm' ? 'px-3.5 py-2' : 'px-4 py-2';
+  const paddingClass = size === 'sm' ? 'px-3 py-1.5 whitespace-nowrap' : 'px-4 py-2 whitespace-nowrap';
 
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap lg:flex-nowrap gap-1.5">
       {tabs.map((tab) => {
         const isActive = activeKey === tab.key;
         return (

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   Bar,
   BarChart,
@@ -19,18 +20,15 @@ import {
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
+import { resolveActiveThemeSpec, useAppStore } from '../../../core/index.js';
 import Card from '../ui/Card.jsx';
 import Badge from '../ui/Badge.jsx';
 import Button from '../ui/Button.jsx';
+import CountUpStat from '../ui/CountUpStat.jsx';
+import Meteors from '../ui/effects/Meteors.jsx';
+import MovingBorderContainer from '../ui/effects/MovingBorder.jsx';
 
-const PIE_COLORS = ['#06B6D4', '#6366F1', '#10B981'];
 const kpiIcons = [FolderKanban, Sparkles, Briefcase, Mail];
-const kpiAccents = [
-  'text-cyan-500 bg-cyan-500/10',
-  'text-indigo-500 bg-indigo-500/10',
-  'text-blue-500 bg-blue-500/10',
-  'text-emerald-500 bg-emerald-500/10',
-];
 
 export function DashboardOverviewView({
   kpis = [],
@@ -42,72 +40,127 @@ export function DashboardOverviewView({
   onSeedDatabase,
   labels,
 }) {
+  const themeId = useAppStore((s) => s.theme);
+  const mode = useAppStore((s) => s.mode);
+  const activeSpec = resolveActiveThemeSpec(themeId, mode);
+  const isLight = mode === 'light';
+
+  const primaryBarColor = isLight ? activeSpec.shades[2] : activeSpec.shades[3];
+  const pieColors = [
+    activeSpec.shades[3],
+    activeSpec.shades[4],
+    activeSpec.shades[2],
+  ];
+  const axisColor = isLight ? activeSpec.shades[1] : activeSpec.shades[4];
+  const tooltipStyle = {
+    backgroundColor: isLight ? '#FFFFFF' : activeSpec.shades[0],
+    border: `1px solid ${activeSpec.shades[3]}`,
+    borderRadius: activeSpec.geometry.buttonRadius,
+    color: isLight ? activeSpec.shades[0] : activeSpec.shades[5],
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
+          <h1
+            className="font-heading text-2xl font-extrabold sm:text-3xl gradient-text"
+          >
             {labels.title}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {labels.subtitle}
           </p>
         </div>
 
         <Button onClick={onSeedDatabase} isLoading={isSeeding} variant="secondary">
-          <RefreshCw className="h-4 w-4 text-cyan-500" />
+          <RefreshCw className="h-4 w-4" style={{ color: 'var(--accent-secondary)' }} />
           <span>{isSeeding ? labels.seeding : labels.seedBtn}</span>
         </Button>
       </div>
 
-      <Card className="p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-500">
-            <Database className="h-5 w-5" />
+      {/* Animated Status Banner with Meteors & Moving Border */}
+      <MovingBorderContainer duration={5200} className="relative overflow-hidden p-5">
+        <Meteors number={12} />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-10 w-10 items-center justify-center"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 18%, transparent)',
+                color: 'var(--accent-secondary)',
+              }}
+            >
+              <Database className="h-5 w-5" />
+            </div>
+            <div>
+              <p
+                className="text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {labels.apiStatus}
+              </p>
+              <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                API: {health?.status || 'checking...'} • MongoDB: {health?.database || 'checking...'}
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {labels.apiStatus}
-            </p>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
-              API: {health?.status || 'checking...'} • MongoDB: {health?.database || 'checking...'}
-            </p>
-          </div>
+          <Badge variant={isHealthy ? 'emerald' : 'amber'}>
+            <Activity className="h-3.5 w-3.5" />
+            {isHealthy ? 'Connected & Ready' : 'Fallback / Connecting'}
+          </Badge>
         </div>
-        <Badge variant={isHealthy ? 'emerald' : 'amber'}>
-          <Activity className="h-3.5 w-3.5" />
-          {isHealthy ? 'Connected & Ready' : 'Fallback / Connecting'}
-        </Badge>
-      </Card>
+      </MovingBorderContainer>
 
+      {/* Animated KPI Cards with CanvasReveal & CountUpStat */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi, idx) => {
           const Icon = kpiIcons[idx % kpiIcons.length];
           return (
-            <Card key={kpi.label} hoverable className="p-5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    {kpi.label}
-                  </p>
-                  <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
-                    {kpi.value}
-                  </p>
+            <motion.div
+              key={kpi.label}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: idx * 0.06 }}
+            >
+              <Card hoverable revealOnHover className="p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {kpi.label}
+                    </p>
+                    <p
+                      className="font-heading mt-2 text-3xl font-extrabold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      <CountUpStat value={kpi.value} />
+                    </p>
+                  </div>
+                  <div
+                    className="flex h-12 w-12 items-center justify-center"
+                    style={{
+                      borderRadius: 'var(--radius-button)',
+                      backgroundColor: 'color-mix(in srgb, var(--accent-primary) 18%, transparent)',
+                      color: 'var(--accent-secondary)',
+                    }}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </div>
                 </div>
-                <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl ${kpiAccents[idx % kpiAccents.length]}`}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-              </div>
-            </Card>
+              </Card>
+            </motion.div>
           );
         })}
       </div>
 
+      {/* Theme-Adaptive Charts */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-8 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <Card hoverable className="lg:col-span-8 space-y-4">
+          <h2 className="font-heading text-base font-bold" style={{ color: 'var(--text-primary)' }}>
             {labels.chartSkills}
           </h2>
           <div dir="ltr" className="h-72 w-full">
@@ -116,32 +169,25 @@ export function DashboardOverviewView({
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.18)" />
                 <XAxis
                   dataKey="name"
-                  tick={{ fill: '#94A3B8', fontSize: 11 }}
+                  tick={{ fill: axisColor, fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fill: '#94A3B8', fontSize: 11 }}
+                  tick={{ fill: axisColor, fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0F172A',
-                    border: '1px solid rgba(6,182,212,0.35)',
-                    borderRadius: '12px',
-                    color: '#F8FAFC',
-                  }}
-                />
-                <Bar dataKey="proficiency" radius={[8, 8, 0, 0]} fill="#06B6D4" />
+                <Tooltip contentStyle={tooltipStyle} />
+                <Bar dataKey="proficiency" radius={[8, 8, 0, 0]} fill={primaryBarColor} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
-        <Card className="lg:col-span-4 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <Card hoverable className="lg:col-span-4 space-y-4">
+          <h2 className="font-heading text-base font-bold" style={{ color: 'var(--text-primary)' }}>
             {labels.chartCategories}
           </h2>
           <div dir="ltr" className="h-64 w-full">
@@ -158,29 +204,23 @@ export function DashboardOverviewView({
                   paddingAngle={4}
                 >
                   {categoryData.map((entry, idx) => (
-                    <Cell key={entry.name} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
+                    <Cell key={entry.name} fill={pieColors[idx % pieColors.length]} />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0F172A',
-                    border: '1px solid rgba(99,102,241,0.35)',
-                    borderRadius: '12px',
-                    color: '#F8FAFC',
-                  }}
-                />
+                <Tooltip contentStyle={tooltipStyle} />
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex justify-center gap-4 text-xs">
+          <div className="flex flex-wrap justify-center gap-4 text-xs">
             {categoryData.map((c, idx) => (
               <span
                 key={c.name}
-                className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-300"
+                className="inline-flex items-center gap-1.5"
+                style={{ color: 'var(--text-secondary)' }}
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: PIE_COLORS[idx] }}
+                  style={{ backgroundColor: pieColors[idx % pieColors.length] }}
                 />
                 {c.name} ({c.value})
               </span>

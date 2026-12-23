@@ -111,3 +111,37 @@ test('ProjectEntity and ProfileEntity preserve optional imageUrl and avatarUrl',
   });
   assert.equal(profile.avatarUrl, 'https://cdn.example.com/avatar.png');
 });
+
+test('Dashboard Visual Themes catalog defines 10 themes + Dual Dark/Light CSS tokens', async () => {
+  const {
+    VISUAL_THEMES,
+    DEFAULT_THEME_ID,
+    normalizeThemeId,
+    buildThemeCssVariables,
+  } = await import('../entities/ThemeEntity.js');
+
+  assert.equal(VISUAL_THEMES.length, 10);
+  for (const theme of VISUAL_THEMES) {
+    assert.equal(theme.shades.length, 6);
+    assert.ok(theme.fonts.enHeading && theme.fonts.arHeading);
+    assert.ok(theme.geometry.cardRadius && theme.geometry.buttonRadius);
+  }
+
+  assert.equal(normalizeThemeId('dark'), DEFAULT_THEME_ID);
+  assert.equal(normalizeThemeId('light'), DEFAULT_THEME_ID);
+  assert.equal(normalizeThemeId('royal-sapphire'), 'royal-sapphire');
+
+  const classicDark = buildThemeCssVariables(DEFAULT_THEME_ID, 'en', 'dark');
+  assert.equal(classicDark['--bg-primary'], '#070B14');
+  const classicLight = buildThemeCssVariables(DEFAULT_THEME_ID, 'en', 'light');
+  assert.equal(classicLight['--bg-primary'], '#F8FAFC');
+
+  const copperDark = buildThemeCssVariables('burnt-copper', 'en', 'dark');
+  assert.equal(copperDark['--color-scheme'], 'dark');
+  assert.equal(copperDark['--bg-primary'], '#3B1F0E');
+
+  const copperLight = buildThemeCssVariables('burnt-copper', 'en', 'light');
+  assert.equal(copperLight['--color-scheme'], 'light');
+  assert.equal(copperLight['--text-primary'], '#3B1F0E');
+  assert.equal(copperLight['--accent-primary'], '#D2693C');
+});

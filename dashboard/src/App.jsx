@@ -1,10 +1,13 @@
 import { AppProviders } from './core/index.js';
+import ThemeProvider from './presentation/components/theme/ThemeProvider.jsx';
 import AppRouter from './presentation/routes/AppRouter.jsx';
 
 export function App() {
   return (
     <AppProviders>
-      <AppRouter />
+      <ThemeProvider>
+        <AppRouter />
+      </ThemeProvider>
     </AppProviders>
   );
 }

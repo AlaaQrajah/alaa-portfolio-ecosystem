@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Award, Briefcase, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import Badge from '../ui/Badge.jsx';
-import Card from '../ui/Card.jsx';
+import MovingBorderContainer from '../ui/effects/MovingBorder.jsx';
 
 const typeIcons = {
   work: Briefcase,
@@ -81,7 +81,10 @@ export function TimelineView({
                   <Icon className="h-4 w-4" />
                 </div>
 
-                <Card hoverable className="space-y-3">
+                <MovingBorderContainer
+                  duration={11000 + idx * 1200}
+                  className="p-6 space-y-3"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant={typeVariants[item.type] || 'default'}>
@@ -132,7 +135,7 @@ export function TimelineView({
                       ))}
                     </div>
                   )}
-                </Card>
+                </MovingBorderContainer>
               </motion.div>
             );
           })}

@@ -101,12 +101,19 @@ export function ThemeSwitcher() {
   const classicSpec = mode === 'light' ? CLASSIC_THEMES.light : CLASSIC_THEMES.dark;
 
   useEffect(() => {
-    if (!isOpen) return;
+    document.body.classList.toggle('theme-studio-open', isOpen);
+    if (typeof window !== 'undefined' && Array.isArray(window.$crisp)) {
+      window.$crisp.push(['do', isOpen ? 'chat:hide' : 'chat:show']);
+    }
+    if (!isOpen) return () => document.body.classList.remove('theme-studio-open');
     const onKeyDown = (e) => {
       if (e.key === 'Escape') closeThemeStudio();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.classList.remove('theme-studio-open');
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, closeThemeStudio]);
 
   const themeCircles = [
@@ -132,7 +139,7 @@ export function ThemeSwitcher() {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-[2147483000] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-label={studioLabels.title || 'Display Settings'}

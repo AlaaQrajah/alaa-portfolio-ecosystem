@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Download, Menu, ShieldCheck, X } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import LanguageToggle from './LanguageToggle.jsx';
@@ -19,13 +19,24 @@ export function Navbar({
   onToggleLang,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (current) => {
+    setScrolled(current > 16);
+  });
 
   return (
     <header
-      className="sticky top-0 z-40 border-b backdrop-blur-xl theme-transition"
+      className={cn(
+        'sticky top-0 z-40 border-b backdrop-blur-xl theme-transition',
+        scrolled && 'shadow-lg'
+      )}
       style={{
         borderColor: 'var(--card-border)',
-        backgroundColor: 'color-mix(in srgb, var(--bg-primary) 78%, transparent)',
+        backgroundColor: scrolled
+          ? 'color-mix(in srgb, var(--bg-primary) 90%, transparent)'
+          : 'color-mix(in srgb, var(--bg-primary) 78%, transparent)',
       }}
     >
       <a

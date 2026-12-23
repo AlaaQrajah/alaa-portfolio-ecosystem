@@ -29,10 +29,10 @@ export function ProfileEditorView({ formDefaults, isSaving, onSubmitProfile, lab
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="font-heading text-2xl font-extrabold gradient-text">
           {labels.title}
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {labels.subtitle}
         </p>
       </div>
@@ -123,7 +123,8 @@ export function ProfileEditorView({ formDefaults, isSaving, onSubmitProfile, lab
                 <img
                   src={watchedAvatarUrl}
                   alt="Avatar preview"
-                  className="h-12 w-12 shrink-0 rounded-full object-cover border border-cyan-500/40"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover border-2"
+                  style={{ borderColor: 'var(--accent-secondary)' }}
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}

@@ -6,6 +6,19 @@ export { filterProjectsByCriteria, PROJECT_CATEGORIES } from './entities/Project
 export { computeTopSkills, countSkillsByCategory, SKILL_CATEGORIES } from './entities/SkillEntity.js';
 export { EXPERIENCE_TYPES } from './entities/ExperienceEntity.js';
 
+export {
+  DEFAULT_THEME_ID,
+  CLASSIC_THEMES,
+  ALL_THEME_IDS,
+  VISUAL_THEME_IDS,
+  VISUAL_THEMES,
+  normalizeThemeId,
+  normalizeColorMode,
+  resolveActiveThemeSpec,
+  resolveVisualTheme,
+  buildThemeCssVariables,
+} from './entities/ThemeEntity.js';
+
 export { useAppStore } from './adapters/appStore.js';
 export {
   useProfile,

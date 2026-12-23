@@ -10,8 +10,6 @@ function getNestedValue(obj, path) {
 
 export function AdminSidebarPresenter({ unreadCount = 0 }) {
   const { lang, t, toggleLang } = useDirection();
-  const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
   const adminUser = useAppStore((s) => s.adminUser);
   const logout = useAppStore((s) => s.logout);
   const navigate = useNavigate();
@@ -40,8 +38,6 @@ export function AdminSidebarPresenter({ unreadCount = 0 }) {
       viewSiteLabel={t.admin.nav.viewSite}
       logoutLabel={t.admin.nav.logout}
       onLogout={handleLogout}
-      theme={theme}
-      onToggleTheme={toggleTheme}
       lang={lang}
       onToggleLang={toggleLang}
     />

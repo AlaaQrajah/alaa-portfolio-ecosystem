@@ -38,18 +38,37 @@ export function DataTable({
   return (
     <div className="space-y-4">
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search
+          className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2"
+          style={{ color: 'var(--text-secondary)' }}
+        />
         <input
           value={globalFilter ?? ''}
           onChange={(e) => setGlobalFilter(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-950/60 ps-10 pe-4 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+          style={{
+            borderRadius: 'var(--radius-button)',
+            borderColor: 'var(--card-border)',
+            backgroundColor: 'color-mix(in srgb, var(--bg-surface) 28%, var(--bg-primary))',
+            color: 'var(--text-primary)',
+          }}
+          className="w-full border ps-10 pe-4 py-2 text-sm placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-themeAccent/30 theme-transition"
         />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/50">
+      <div
+        className="glass-card overflow-x-auto p-0"
+        style={{ borderColor: 'var(--card-border)' }}
+      >
         <table className="w-full text-start text-sm">
-          <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <thead
+            className="border-b text-xs font-semibold uppercase tracking-wider"
+            style={{
+              borderColor: 'var(--card-border)',
+              backgroundColor: 'var(--surface-soft)',
+              color: 'var(--text-secondary)',
+            }}
+          >
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -63,8 +82,8 @@ export function DataTable({
                             canSort ? header.column.getToggleSortingHandler() : undefined
                           }
                           className={cn(
-                            'inline-flex items-center gap-1.5',
-                            canSort && 'cursor-pointer hover:text-slate-900 dark:hover:text-white'
+                            'inline-flex items-center gap-1.5 theme-transition',
+                            canSort && 'cursor-pointer hover:brightness-125'
                           )}
                         >
                           {flexRender(
@@ -80,12 +99,13 @@ export function DataTable({
               </tr>
             ))}
           </thead>
-          <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
+          <tbody>
             {table.getRowModel().rows.length === 0 ? (
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-4 py-10 text-center text-slate-500 dark:text-slate-400"
+                  className="px-4 py-10 text-center"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   {emptyText}
                 </td>
@@ -94,12 +114,14 @@ export function DataTable({
               table.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
-                  className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/35"
+                  className="border-t transition-colors hover:bg-white/[0.03]"
+                  style={{ borderColor: 'color-mix(in srgb, var(--card-border) 55%, transparent)' }}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className="px-4 py-3.5 text-slate-700 dark:text-slate-200 align-middle"
+                      className="px-4 py-3.5 align-middle"
+                      style={{ color: 'var(--text-primary)' }}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
@@ -112,7 +134,10 @@ export function DataTable({
       </div>
 
       {table.getPageCount() > 1 && (
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div
+          className="flex items-center justify-between text-xs"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           <span>
             {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
           </span>
@@ -121,7 +146,12 @@ export function DataTable({
               type="button"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                borderColor: 'var(--card-border)',
+                color: 'var(--text-primary)',
+              }}
+              className="border p-1.5 disabled:opacity-40 hover:brightness-110 theme-transition cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
             </button>
@@ -129,7 +159,12 @@ export function DataTable({
               type="button"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+              style={{
+                borderRadius: 'var(--radius-button)',
+                borderColor: 'var(--card-border)',
+                color: 'var(--text-primary)',
+              }}
+              className="border p-1.5 disabled:opacity-40 hover:brightness-110 theme-transition cursor-pointer"
             >
               <ChevronRight className="h-4 w-4 rtl:rotate-180" />
             </button>

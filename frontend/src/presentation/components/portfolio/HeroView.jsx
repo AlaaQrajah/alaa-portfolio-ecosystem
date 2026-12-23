@@ -13,6 +13,9 @@ import {
 import Badge from '../ui/Badge.jsx';
 import Button from '../ui/Button.jsx';
 import TechMarquee from './TechMarquee.jsx';
+import Spotlight from '../ui/effects/Spotlight.jsx';
+import { HeroHighlight, Highlight } from '../ui/effects/HeroHighlight.jsx';
+import { MagicButton } from '../ui/effects/MovingBorder.jsx';
 
 export function HeroView({
   name,
@@ -51,9 +54,17 @@ export function HeroView({
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20"
+      className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20 overflow-x-clip"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12">
+      {/* Diagonal SVG Spotlights */}
+      <Spotlight className="-top-32 -start-10 md:start-24 md:-top-24" opacity={0.22} />
+      <Spotlight
+        className="-top-20 end-0 md:end-10"
+        fill="var(--accent-primary)"
+        opacity={0.14}
+      />
+
+      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -102,17 +113,19 @@ export function HeroView({
               >
                 {labels.greeting}
               </p>
-              <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15]">
-                <span className="gradient-text">{name}</span>
-              </h1>
+              <HeroHighlight>
+                <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15]">
+                  <span className="gradient-text">{name}</span>
+                </h1>
+              </HeroHighlight>
             </div>
           </div>
 
           <h2
-            className="font-heading text-xl font-bold sm:text-2xl"
+            className="font-heading text-xl font-bold sm:text-2xl leading-relaxed"
             style={{ color: 'var(--text-primary)' }}
           >
-            {title}
+            <Highlight>{title}</Highlight>
           </h2>
 
           <p
@@ -124,10 +137,10 @@ export function HeroView({
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <a href="#projects">
-              <Button size="lg">
+              <MagicButton>
                 <span>{labels.exploreProjects}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Button>
+              </MagicButton>
             </a>
 
             <a href={cvUrl} download>

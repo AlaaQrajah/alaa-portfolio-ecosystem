@@ -6,6 +6,7 @@ import Card from '../ui/Card.jsx';
 import Button from '../ui/Button.jsx';
 import ProjectModal from './ProjectModal.jsx';
 import ProjectMockupBanner from './ProjectMockupBanner.jsx';
+import PinCard3D from '../ui/effects/PinCard3D.jsx';
 
 export function ProjectsGalleryView({
   projects = [],
@@ -35,7 +36,7 @@ export function ProjectsGalleryView({
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:flex-nowrap shrink-0">
           <div className="relative">
             <Search
               className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2"
@@ -51,7 +52,7 @@ export function ProjectsGalleryView({
                 backgroundColor: 'color-mix(in srgb, var(--bg-surface) 32%, var(--bg-primary))',
                 color: 'var(--text-primary)',
               }}
-              className="w-full sm:w-60 border ps-10 pe-4 py-2 text-xs placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-themeAccent/30 theme-transition"
+              className="w-full sm:w-52 border ps-10 pe-4 py-2 text-xs placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-themeAccent/30 theme-transition"
             />
           </div>
 
@@ -81,10 +82,11 @@ export function ProjectsGalleryView({
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
               >
-                <Card
-                  hoverable
-                  className="flex h-full flex-col justify-between overflow-hidden p-0"
-                >
+                <PinCard3D pinLabel={labels.viewDetails}>
+                  <Card
+                    hoverable
+                    className="flex h-full flex-col justify-between overflow-hidden p-0"
+                  >
                   <ProjectMockupBanner
                     category={project.category}
                     imageUrl={project.imageUrl}
@@ -155,7 +157,7 @@ export function ProjectsGalleryView({
                   <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
                     <div className="space-y-2.5">
                       <h3
-                        className="font-heading text-lg font-bold"
+                        className="font-heading text-lg font-bold line-clamp-2 min-h-[3.25rem]"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         {project.title}
@@ -189,6 +191,7 @@ export function ProjectsGalleryView({
                     </div>
                   </div>
                 </Card>
+                </PinCard3D>
               </motion.div>
             ))}
           </AnimatePresence>

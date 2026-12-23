@@ -1,13 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { useAdminLogin, useAppStore, useHealth } from '../../core/index.js';
+import { useAdminLogin, useHealth } from '../../core/index.js';
 import { useDirection } from './useDirection.js';
 import AdminLoginView from '../components/dashboard/AdminLoginView.jsx';
 
 export function AdminLoginPresenter() {
   const { lang, t, toggleLang } = useDirection();
-  const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
   const loginMutation = useAdminLogin();
   const { data: health } = useHealth();
   const navigate = useNavigate();
@@ -37,8 +35,6 @@ export function AdminLoginPresenter() {
       health={health}
       apiUrl={apiUrl}
       labels={t.auth}
-      theme={theme}
-      onToggleTheme={toggleTheme}
       lang={lang}
       onToggleLang={toggleLang}
     />

@@ -1,26 +1,47 @@
 import { cn } from '../../lib/utils';
 
-const badgeVariants = {
-  default:
-    'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/70',
-  cyan:
-    'bg-cyan-500/10 text-cyan-700 border-cyan-500/25 dark:text-cyan-300 dark:border-cyan-400/25',
-  indigo:
-    'bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:text-indigo-300 dark:border-indigo-400/25',
-  emerald:
-    'bg-emerald-500/10 text-emerald-700 border-emerald-500/25 dark:text-emerald-300 dark:border-emerald-400/25',
-  amber:
-    'bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300 dark:border-amber-400/25',
-  rose:
-    'bg-rose-500/10 text-rose-700 border-rose-500/25 dark:text-rose-300 dark:border-rose-400/25',
+const badgeStyles = {
+  default: {
+    backgroundColor: 'color-mix(in srgb, var(--bg-surface) 45%, var(--bg-primary))',
+    color: 'var(--text-primary)',
+    borderColor: 'var(--card-border)',
+  },
+  cyan: {
+    backgroundColor: 'color-mix(in srgb, var(--accent-primary) 18%, transparent)',
+    color: 'var(--accent-secondary)',
+    borderColor: 'color-mix(in srgb, var(--accent-secondary) 38%, transparent)',
+  },
+  indigo: {
+    backgroundColor: 'color-mix(in srgb, var(--accent-secondary) 16%, transparent)',
+    color: 'var(--text-primary)',
+    borderColor: 'color-mix(in srgb, var(--accent-primary) 45%, transparent)',
+  },
+  emerald: {
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    color: 'var(--text-primary)',
+    borderColor: 'rgba(16, 185, 129, 0.4)',
+  },
+  amber: {
+    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    color: 'var(--text-primary)',
+    borderColor: 'rgba(245, 158, 11, 0.4)',
+  },
+  rose: {
+    backgroundColor: 'rgba(244, 63, 94, 0.16)',
+    color: 'var(--text-primary)',
+    borderColor: 'rgba(244, 63, 94, 0.4)',
+  },
 };
 
-export function Badge({ className, variant = 'default', children, ...props }) {
+export function Badge({ className, variant = 'default', style, children, ...props }) {
   return (
     <span
+      style={{
+        ...(badgeStyles[variant] || badgeStyles.default),
+        ...style,
+      }}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium tracking-wide',
-        badgeVariants[variant] || badgeVariants.default,
+        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium tracking-wide theme-transition',
         className
       )}
       {...props}

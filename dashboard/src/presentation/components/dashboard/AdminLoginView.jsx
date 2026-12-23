@@ -1,13 +1,16 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Activity, ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { loginFormSchema } from '../../utils/zodSchemas.js';
 import Badge from '../ui/Badge.jsx';
-import Card from '../ui/Card.jsx';
 import Input from '../ui/Input.jsx';
-import Button from '../ui/Button.jsx';
 import ThemeToggle from '../layout/ThemeToggle.jsx';
 import LanguageToggle from '../layout/LanguageToggle.jsx';
+import { SidebarThemeTrigger } from '../theme/ThemeSwitcher.jsx';
+import Spotlight from '../ui/effects/Spotlight.jsx';
+import HeroHighlight from '../ui/effects/HeroHighlight.jsx';
+import MovingBorderContainer, { MagicButton } from '../ui/effects/MovingBorder.jsx';
 
 export function AdminLoginView({
   isDev,
@@ -18,8 +21,6 @@ export function AdminLoginView({
   health,
   apiUrl,
   labels,
-  theme,
-  onToggleTheme,
   lang,
   onToggleLang,
 }) {
@@ -39,13 +40,21 @@ export function AdminLoginView({
   const dbOnline = health?.database === 'connected';
 
   return (
-    <div className="min-h-screen flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-md space-y-6">
+    <div className="relative min-h-screen flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8 overflow-x-clip">
+      <Spotlight className="-top-40 -start-10 md:start-20" opacity={0.22} />
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="relative z-10 mx-auto w-full max-w-md space-y-6"
+      >
         <div className="flex items-center justify-between">
           {portfolioUrl ? (
             <a
               href={portfolioUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-cyan-500 transition-colors"
+              style={{ color: 'var(--text-secondary)' }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold hover:brightness-125 theme-transition"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
               <span>{labels.backToSite}</span>
@@ -55,19 +64,30 @@ export function AdminLoginView({
           )}
           <div className="flex items-center gap-2">
             <LanguageToggle lang={lang} onToggle={onToggleLang} />
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+            <ThemeToggle />
+            <SidebarThemeTrigger />
           </div>
         </div>
 
-        <Card className="p-8 space-y-6">
+        <MovingBorderContainer duration={4800} className="p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25">
+            <div
+              className="mx-auto flex h-14 w-14 items-center justify-center shadow-lg theme-transition"
+              style={{
+                borderRadius: 'var(--radius-card)',
+                background: 'var(--btn-bg)',
+                color: 'var(--btn-text)',
+                boxShadow: '0 10px 24px -8px var(--ambient-glow-color)',
+              }}
+            >
               <ShieldCheck className="h-7 w-7" />
             </div>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-              {labels.title}
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <HeroHighlight>
+              <h1 className="font-heading text-2xl font-extrabold gradient-text">
+                {labels.title}
+              </h1>
+            </HeroHighlight>
+            <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
               {labels.subtitle}
             </p>
             <div className="pt-1 flex flex-wrap justify-center gap-2">
@@ -80,7 +100,7 @@ export function AdminLoginView({
               </Badge>
             </div>
             {!apiOnline && (
-              <p dir="ltr" className="text-[11px] font-mono text-rose-500 dark:text-rose-400">
+              <p dir="ltr" className="text-[11px] font-mono text-rose-400">
                 Target API unreachable: {apiUrl}
               </p>
             )}
@@ -103,15 +123,15 @@ export function AdminLoginView({
               {...register('password')}
             />
 
-            <Button type="submit" size="lg" className="w-full" isLoading={isSubmitting}>
+            <MagicButton type="submit" isLoading={isSubmitting} className="w-full">
               <Lock className="h-4 w-4" />
               <span>{isSubmitting ? labels.signingIn : labels.signIn}</span>
-            </Button>
+            </MagicButton>
           </form>
 
           {isDev && (
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-600 dark:text-slate-400 space-y-1">
-              <p className="font-semibold text-slate-800 dark:text-slate-200">
+            <div className="theme-surface-soft p-3.5 text-xs space-y-1" style={{ color: 'var(--text-secondary)' }}>
+              <p className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                 {labels.demoHint}
               </p>
               <p dir="ltr" className="font-mono">
@@ -122,8 +142,8 @@ export function AdminLoginView({
               </p>
             </div>
           )}
-        </Card>
-      </div>
+        </MovingBorderContainer>
+      </motion.div>
     </div>
   );
 }

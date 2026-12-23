@@ -123,6 +123,16 @@ export const translations = {
       builtWith: 'Engineered with React, Vite, Next.js Headless API & MongoDB.',
       backToTop: 'Back to top',
     },
+    themeStudio: {
+      title: 'Display Settings',
+      openLabel: 'Open Display Settings',
+      modeLabel: 'Display Mode',
+      colorLabel: 'Primary Color',
+      defaultBtn: 'Default',
+      classicDark: 'Dark',
+      classicLight: 'Light',
+      resetBtn: 'Reset to Default',
+    },
     auth: {
       title: 'Admin Command Center',
       subtitle: 'Sign in with your administrator credentials to manage portfolio data.',
@@ -366,6 +376,16 @@ export const translations = {
       rights: 'جميع الحقوق محفوظة.',
       builtWith: 'مطور باستخدام React و Vite و Next.js Headless API و MongoDB.',
       backToTop: 'العودة للأعلى',
+    },
+    themeStudio: {
+      title: 'إعدادات العرض',
+      openLabel: 'فتح إعدادات العرض',
+      modeLabel: 'وضع العرض',
+      colorLabel: 'اللون الرئيسي',
+      defaultBtn: 'الافتراضي',
+      classicDark: 'داكن',
+      classicLight: 'فاتح',
+      resetBtn: 'إعادة الضبط للافتراضي',
     },
     auth: {
       title: 'مركز إدارة البورتفوليو',

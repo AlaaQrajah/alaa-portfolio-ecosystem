@@ -1,12 +1,20 @@
 import { useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
+import CanvasRevealOverlay from './effects/CanvasRevealEffect.jsx';
 
-export function Card({ className, children, hoverable = false, ...props }) {
+export function Card({
+  className,
+  children,
+  hoverable = false,
+  revealOnHover = false,
+  style,
+  ...props
+}) {
   const cardRef = useRef(null);
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
 
   const handleMouseMove = (e) => {
-    if (!hoverable || !cardRef.current) return;
+    if ((!hoverable && !revealOnHover) || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setSpotlight({
       x: e.clientX - rect.left,
@@ -16,7 +24,7 @@ export function Card({ className, children, hoverable = false, ...props }) {
   };
 
   const handleMouseLeave = () => {
-    if (!hoverable) return;
+    if (!hoverable && !revealOnHover) return;
     setSpotlight((prev) => ({ ...prev, active: false }));
   };
 
@@ -25,10 +33,10 @@ export function Card({ className, children, hoverable = false, ...props }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      style={style}
       className={cn(
-        'glass-card relative isolate overflow-hidden rounded-2xl p-6 transition-all duration-300 [&>*:not([data-spotlight])]:relative [&>*:not([data-spotlight])]:z-10',
-        hoverable &&
-          'hover:-translate-y-1 hover:border-cyan-500/40 dark:hover:border-cyan-400/35 hover:shadow-xl hover:shadow-cyan-500/10',
+        'glass-card relative isolate overflow-hidden p-6 [&>*:not([data-spotlight])]:relative [&>*:not([data-spotlight])]:z-10',
+        hoverable && 'hover:-translate-y-1 hover:shadow-2xl',
         className
       )}
       {...props}
@@ -37,13 +45,15 @@ export function Card({ className, children, hoverable = false, ...props }) {
         <div
           data-spotlight="true"
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px z-0 rounded-2xl transition-opacity duration-300"
+          className="pointer-events-none absolute -inset-px z-0 transition-opacity duration-300"
           style={{
+            borderRadius: 'var(--radius-card)',
             opacity: spotlight.active ? 1 : 0,
-            background: `radial-gradient(380px circle at ${spotlight.x}px ${spotlight.y}px, rgba(6, 182, 212, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 75%)`,
+            background: `radial-gradient(380px circle at ${spotlight.x}px ${spotlight.y}px, var(--ambient-glow-color), color-mix(in srgb, var(--accent-secondary) 10%, transparent) 45%, transparent 75%)`,
           }}
         />
       )}
+      {revealOnHover && <CanvasRevealOverlay active={spotlight.active} />}
       {children}
     </div>
   );

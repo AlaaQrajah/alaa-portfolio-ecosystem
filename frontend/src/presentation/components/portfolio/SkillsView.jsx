@@ -24,6 +24,7 @@ import {
 import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
+import Meteors from '../ui/effects/Meteors.jsx';
 
 const skillIconMap = {
   Atom,
@@ -56,8 +57,10 @@ export function SkillsView({
   labels,
 }) {
   return (
-    <section id="skills" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
+    <section id="skills" className="relative overflow-hidden py-20">
+      <Meteors number={24} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
         <div className="max-w-2xl space-y-2">
           <Badge variant="cyan">{labels.eyebrow}</Badge>
           <h2
@@ -150,6 +153,7 @@ export function SkillsView({
           })}
         </AnimatePresence>
       </motion.div>
+      </div>
     </section>
   );
 }

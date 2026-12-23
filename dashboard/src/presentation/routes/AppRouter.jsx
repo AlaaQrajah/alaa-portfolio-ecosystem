@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import AnimatedBackground from '../components/layout/AnimatedBackground.jsx';
+import AmbientBackdrop from '../components/theme/AmbientBackdrop.jsx';
+import ThemeSwitcher from '../components/theme/ThemeSwitcher.jsx';
 import Skeleton from '../components/ui/Skeleton.jsx';
 
 const AdminLoginPresenter = lazy(() => import('../presenters/AdminLoginPresenter.jsx'));
@@ -36,7 +37,7 @@ function RouteSkeletonLoader() {
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <AnimatedBackground />
+      <AmbientBackdrop />
       <Suspense fallback={<RouteSkeletonLoader />}>
         <Routes>
           <Route path="/login" element={<AdminLoginPresenter />} />
@@ -51,6 +52,7 @@ export function AppRouter() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <ThemeSwitcher />
     </BrowserRouter>
   );
 }

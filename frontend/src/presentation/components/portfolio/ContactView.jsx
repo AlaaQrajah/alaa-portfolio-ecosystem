@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Copy, Github, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
@@ -7,6 +8,8 @@ import Card from '../ui/Card.jsx';
 import Input from '../ui/Input.jsx';
 import Textarea from '../ui/Textarea.jsx';
 import Button from '../ui/Button.jsx';
+import ConfettiBurst from '../ui/effects/ConfettiBurst.jsx';
+import { MagicButton } from '../ui/effects/MovingBorder.jsx';
 
 const channelIconMap = {
   email: Mail,
@@ -23,6 +26,7 @@ export function ContactView({
   isSubmitting,
   labels,
 }) {
+  const [confettiKey, setConfettiKey] = useState(0);
   const {
     register,
     handleSubmit,
@@ -38,8 +42,14 @@ export function ContactView({
     if (succeeded) reset();
   };
 
+  const handleCopyValue = (val) => {
+    setConfettiKey((k) => k + 1);
+    onCopy(val);
+  };
+
   return (
     <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <ConfettiBurst triggerKey={confettiKey} />
       <div className="mb-10 max-w-2xl space-y-2">
         <Badge variant="indigo">{labels.eyebrow}</Badge>
         <h2
@@ -118,7 +128,7 @@ export function ContactView({
                   {item.copyable && (
                     <button
                       type="button"
-                      onClick={() => onCopy(item.value)}
+                      onClick={() => handleCopyValue(item.value)}
                       aria-label="Copy"
                       style={{
                         borderRadius: 'var(--radius-button)',
@@ -211,15 +221,14 @@ export function ContactView({
               {...register('message')}
             />
 
-            <Button
+            <MagicButton
               type="submit"
-              size="lg"
+              disabled={isSubmitting}
               className="w-full sm:w-auto"
-              isLoading={isSubmitting}
             >
               <Send className="h-4 w-4" />
               <span>{isSubmitting ? labels.form.sending : labels.form.submit}</span>
-            </Button>
+            </MagicButton>
           </form>
         </Card>
       </div>

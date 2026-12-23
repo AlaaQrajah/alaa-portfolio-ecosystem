@@ -21,7 +21,10 @@ export function TechMarquee() {
       dir="ltr"
       className="marquee-wrapper relative mx-auto max-w-7xl overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
     >
-      <div className="animate-marquee gap-4">
+      <div
+        className="flex w-max animate-scroll gap-4 hover:[animation-play-state:paused]"
+        style={{ '--animation-duration': '50s' }}
+      >
         {repeated.map((item, idx) => {
           const Icon = item.icon;
           return (

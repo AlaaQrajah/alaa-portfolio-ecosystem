@@ -3,6 +3,7 @@ import { Award, Briefcase, Code, Globe2, GraduationCap, MapPin } from 'lucide-re
 import Card from '../ui/Card.jsx';
 import Badge from '../ui/Badge.jsx';
 import CountUpStat from '../ui/CountUpStat.jsx';
+import { Globe } from '../ui/effects/Globe3D.jsx';
 
 const statIcons = [Briefcase, Code, Award, GraduationCap];
 
@@ -26,7 +27,7 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
       </motion.div>
 
       <div className="grid gap-6 md:grid-cols-12">
-        <Card hoverable className="md:col-span-7 flex flex-col justify-between space-y-6">
+        <Card hoverable revealOnHover className="md:col-span-7 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <div
               className="inline-flex h-11 w-11 items-center justify-center"
@@ -79,9 +80,9 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
         </Card>
 
         <div className="md:col-span-5 grid gap-6">
-          <Card hoverable className="space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
+          <Card hoverable revealOnHover className="relative overflow-hidden space-y-4">
+            <div className="relative z-10 flex items-start justify-between gap-4">
+              <div className="space-y-1 max-w-[78%]">
                 <p
                   className="text-xs font-semibold uppercase tracking-wider"
                   style={{ color: 'var(--accent-secondary)' }}
@@ -93,7 +94,7 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
                 </p>
               </div>
               <div
-                className="p-2.5"
+                className="p-2.5 shrink-0"
                 style={{
                   borderRadius: 'var(--radius-button)',
                   backgroundColor: 'color-mix(in srgb, var(--accent-primary) 20%, transparent)',
@@ -103,7 +104,11 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
                 <MapPin className="h-5 w-5" />
               </div>
             </div>
-            <div className="border-t pt-3" style={{ borderColor: 'var(--card-border)' }}>
+
+            <div
+              className="relative z-10 border-t pt-3 max-w-[68%] sm:max-w-[64%]"
+              style={{ borderColor: 'var(--card-border)' }}
+            >
               <p
                 className="text-xs font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--accent-secondary)' }}
@@ -114,9 +119,17 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
                 {labels.educationDesc}
               </p>
             </div>
+
+            {/* Horizon 3D Rotating Globe anchored cleanly in corner (interactive drag + auto-rotate) */}
+            <div
+              data-spotlight="true"
+              className="pointer-events-auto absolute -bottom-24 -end-14 z-0 opacity-90 [mask-image:radial-gradient(circle_at_center,black_55%,transparent_95%)]"
+            >
+              <Globe size={270} speed={0.008} />
+            </div>
           </Card>
 
-          <Card hoverable className="space-y-4">
+          <Card hoverable revealOnHover className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-base font-bold" style={{ color: 'var(--text-primary)' }}>
                 {labels.languagesTitle}
