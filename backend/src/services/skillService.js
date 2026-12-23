@@ -27,7 +27,7 @@ export async function updateSkill(id, payload) {
   const updated = await Skill.findByIdAndUpdate(
     id,
     { $set: payload },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   ).lean();
   if (!updated) {
     throw new HttpError('Skill not found', 404);

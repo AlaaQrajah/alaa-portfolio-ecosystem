@@ -31,8 +31,9 @@ function resolveAllowedOrigin(requestOrigin) {
 /**
  * Handles CORS headers and preflight OPTIONS requests across all /api/* routes,
  * whitelisting both FRONTEND_URL and DASHBOARD_URL (plus optional CORS_ORIGIN).
+ * Uses Next.js 16 `proxy` convention.
  */
-export function middleware(request) {
+export function proxy(request) {
   const requestOrigin = request.headers.get('origin');
   const originToReturn = resolveAllowedOrigin(requestOrigin);
 

@@ -22,7 +22,7 @@ export async function updateExperience(id, payload) {
   const updated = await Experience.findByIdAndUpdate(
     id,
     { $set: payload },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   ).lean();
   if (!updated) {
     throw new HttpError('Experience item not found', 404);

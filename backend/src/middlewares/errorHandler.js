@@ -11,7 +11,8 @@ export function withErrorHandler(handler) {
       return await handler(request, context);
     } catch (error) {
       if (error instanceof ZodError) {
-        const formatted = error.errors.map((issue) => ({
+        const rawIssues = error.issues ?? error.errors ?? [];
+        const formatted = rawIssues.map((issue) => ({
           path: issue.path.join('.'),
           message: issue.message,
         }));

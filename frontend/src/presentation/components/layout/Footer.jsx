@@ -1,4 +1,5 @@
-import { ArrowUp, Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Mail, Phone } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx';
 
 export function Footer({
   name,
@@ -12,9 +13,9 @@ export function Footer({
   whatsAppUrl,
 }) {
   const socialLinks = [
-    ...(githubUrl ? [{ href: githubUrl, label: 'GitHub', Icon: Github, external: true }] : []),
+    ...(githubUrl ? [{ href: githubUrl, label: 'GitHub', Icon: GithubIcon, external: true }] : []),
     ...(linkedinUrl
-      ? [{ href: linkedinUrl, label: 'LinkedIn', Icon: Linkedin, external: true }]
+      ? [{ href: linkedinUrl, label: 'LinkedIn', Icon: LinkedinIcon, external: true }]
       : []),
     { href: `mailto:${email}`, label: 'Email', Icon: Mail, external: false },
     { href: whatsAppUrl, label: 'WhatsApp', Icon: Phone, external: true },

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, FolderGit2, Github, Search, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FolderGit2, Search, Sparkles } from 'lucide-react';
+import { GithubIcon } from '../ui/BrandIcons.jsx';
 import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
@@ -136,7 +137,7 @@ export function ProjectsGalleryView({
                             }}
                             className="flex h-9 w-9 items-center justify-center border backdrop-blur-md hover:brightness-125 theme-transition"
                           >
-                            <Github className="h-4 w-4" />
+                            <GithubIcon className="h-4 w-4" />
                           </a>
                         )}
                         {project.liveUrl && (

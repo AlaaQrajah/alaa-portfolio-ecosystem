@@ -1,4 +1,5 @@
-import { CheckCircle2, ExternalLink, Github, Layers } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Layers } from 'lucide-react';
+import { GithubIcon } from '../ui/BrandIcons.jsx';
 import Modal from '../ui/Modal.jsx';
 import Badge from '../ui/Badge.jsx';
 import Button from '../ui/Button.jsx';
@@ -101,7 +102,7 @@ export function ProjectModal({ project, isOpen, onClose, labels }) {
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noreferrer">
               <Button variant="secondary" size="md">
-                <Github className="h-4 w-4" />
+                <GithubIcon className="h-4 w-4" />
                 <span>{labels.sourceCode}</span>
               </Button>
             </a>

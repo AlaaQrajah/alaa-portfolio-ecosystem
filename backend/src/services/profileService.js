@@ -17,7 +17,7 @@ export async function updateAdminProfile(payload) {
   const updated = await Profile.findOneAndUpdate(
     { singletonKey: 'primary_profile' },
     { $set: payload },
-    { new: true, upsert: true, runValidators: true }
+    { returnDocument: 'after', upsert: true, runValidators: true }
   ).lean();
   return updated;
 }

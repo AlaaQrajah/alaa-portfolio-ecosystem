@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Copy, Github, Linkedin, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Copy, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx';
 import { contactFormSchema } from '../../utils/zodSchemas.js';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
@@ -15,8 +16,8 @@ const channelIconMap = {
   email: Mail,
   phone: Phone,
   location: MapPin,
-  github: Github,
-  linkedin: Linkedin,
+  github: GithubIcon,
+  linkedin: LinkedinIcon,
 };
 
 export function ContactView({

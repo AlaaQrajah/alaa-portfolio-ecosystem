@@ -1,14 +1,30 @@
 import { useState } from 'react';
 import {
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import { ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { cn } from '../../lib/utils';
+
+const dataTableFeatures = tableFeatures({
+  globalFilteringFeature,
+  rowSortingFeature,
+  rowPaginationFeature,
+  filteredRowModel: createFilteredRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  filterFns,
+  sortFns,
+});
 
 export function DataTable({
   columns,
@@ -20,16 +36,13 @@ export function DataTable({
   const [sorting, setSorting] = useState([]);
   const [globalFilter, setGlobalFilter] = useState('');
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
     state: { sorting, globalFilter },
     onSortingChange: setSorting,
     onGlobalFilterChange: setGlobalFilter,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     initialState: {
       pagination: { pageSize },
     },
@@ -139,7 +152,7 @@ export function DataTable({
           style={{ color: 'var(--text-secondary)' }}
         >
           <span>
-            {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
+            {(table.state?.pagination?.pageIndex ?? 0) + 1} / {table.getPageCount()}
           </span>
           <div className="flex items-center gap-2">
             <button

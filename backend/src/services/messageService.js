@@ -18,7 +18,7 @@ export async function updateMessageStatus(id, isRead) {
   const updated = await Message.findByIdAndUpdate(
     id,
     { $set: { isRead } },
-    { new: true }
+    { returnDocument: 'after' }
   ).lean();
   if (!updated) {
     throw new HttpError('Message not found', 404);

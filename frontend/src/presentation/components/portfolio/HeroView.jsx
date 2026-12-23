@@ -4,13 +4,12 @@ import {
   ArrowRight,
   Code2,
   Download,
-  Github,
-  Linkedin,
   Mail,
   MapPin,
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx';
 import Badge from '../ui/Badge.jsx';
 import Button from '../ui/Button.jsx';
 import TechMarquee from './TechMarquee.jsx';
@@ -182,7 +181,7 @@ export function HeroView({
                   }}
                   className="inline-flex h-12 w-12 shrink-0 items-center justify-center border hover:brightness-125 theme-transition"
                 >
-                  <Github className="h-5 w-5" />
+                  <GithubIcon className="h-5 w-5" />
                 </a>
               )}
 
@@ -200,7 +199,7 @@ export function HeroView({
                   }}
                   className="inline-flex h-12 w-12 shrink-0 items-center justify-center border hover:brightness-125 theme-transition"
                 >
-                  <Linkedin className="h-5 w-5" />
+                  <LinkedinIcon className="h-5 w-5" />
                 </a>
               )}
             </div>
