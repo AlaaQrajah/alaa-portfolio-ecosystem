@@ -108,8 +108,14 @@ test('ProjectEntity and ProfileEntity preserve optional imageUrl and avatarUrl',
     email: 'alaaqaraja2004@gmail.com',
     phone: '+31616671557',
     avatarUrl: ' https://cdn.example.com/avatar.png ',
+    education: { en: 'CS Student', ar: 'طالب معلوماتية' },
+    languages: [{ nameEn: 'French', nameAr: 'الفرنسية', levelEn: 'B1', levelAr: 'متوسط' }],
+    heroJson: { focus: 'Clean React', stack: ['React', 'Vite'], openToWork: true },
   });
   assert.equal(profile.avatarUrl, 'https://cdn.example.com/avatar.png');
+  assert.equal(profile.education.en, 'CS Student');
+  assert.equal(profile.languages.length, 1);
+  assert.equal(profile.heroJson.focus, 'Clean React');
 });
 
 test('Dashboard Visual Themes catalog defines 10 themes + Dual Dark/Light CSS tokens', async () => {

@@ -5,6 +5,7 @@ import {
   Code2,
   Download,
   Github,
+  Linkedin,
   Mail,
   MapPin,
   Sparkles,
@@ -27,6 +28,9 @@ export function HeroView({
   cvUrl,
   avatarUrl,
   githubUrl,
+  linkedinUrl,
+  heroJson,
+  marqueeSkills = [],
   labels,
 }) {
   const mouseX = useMotionValue(0);
@@ -51,12 +55,18 @@ export function HeroView({
     mouseY.set(0);
   };
 
+  const stackList = (heroJson?.stack || ['React', 'Tailwind', 'Next.js', 'MongoDB'])
+    .map((item) => `"${item}"`)
+    .join(', ');
+  const bilingualList = (heroJson?.bilingual || ['AR (RTL)', 'EN (LTR)'])
+    .map((item) => `"${item}"`)
+    .join(', ');
+
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20 overflow-x-clip"
+      className="relative mx-auto max-w-7xl 2xl:max-w-[1400px] px-4 pb-12 pt-10 xs:pt-12 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20 overflow-x-clip"
     >
-      {/* Diagonal SVG Spotlights */}
       <Spotlight className="-top-32 -start-10 md:start-24 md:-top-24" opacity={0.22} />
       <Spotlight
         className="-top-20 end-0 md:end-10"
@@ -64,31 +74,31 @@ export function HeroView({
         opacity={0.14}
       />
 
-      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12">
+      <div className="relative z-10 grid items-center gap-8 lg:gap-12 grid-cols-1 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="lg:col-span-7 space-y-6"
+          className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6"
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="cyan" className="py-1.5 px-3.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <Badge variant="cyan" className="py-1.5 px-3 sm:px-3.5 text-[11px] sm:text-xs">
               <span
-                className="h-2 w-2 rounded-full animate-pulse"
+                className="h-2 w-2 rounded-full animate-pulse shrink-0"
                 style={{ backgroundColor: 'var(--accent-secondary)' }}
               />
-              {availability}
+              <span>{availability}</span>
             </Badge>
             <span
               className="inline-flex items-center gap-1.5 text-xs font-medium"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <MapPin className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
-              {location}
+              <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-secondary)' }} />
+              <span>{location}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4">
             {avatarUrl && (
               <div className="relative shrink-0">
                 <div
@@ -101,20 +111,20 @@ export function HeroView({
                 <img
                   src={avatarUrl}
                   alt={name || englishName}
-                  className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 shadow-lg"
+                  className="relative h-14 w-14 xs:h-16 xs:w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 shadow-lg"
                   style={{ borderColor: 'var(--text-primary)' }}
                 />
               </div>
             )}
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3 min-w-0">
               <p
-                className="text-sm font-semibold uppercase tracking-widest"
+                className="text-xs sm:text-sm font-semibold uppercase tracking-widest"
                 style={{ color: 'var(--accent-secondary)' }}
               >
                 {labels.greeting}
               </p>
               <HeroHighlight>
-                <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15]">
+                <h1 className="font-heading text-3xl xs:text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.15]">
                   <span className="gradient-text">{name}</span>
                 </h1>
               </HeroHighlight>
@@ -122,56 +132,78 @@ export function HeroView({
           </div>
 
           <h2
-            className="font-heading text-xl font-bold sm:text-2xl leading-relaxed"
+            className="font-heading text-lg xs:text-xl font-bold sm:text-2xl leading-relaxed"
             style={{ color: 'var(--text-primary)' }}
           >
             <Highlight>{title}</Highlight>
           </h2>
 
           <p
-            className="max-w-2xl text-base leading-relaxed sm:text-lg opacity-90"
+            className="max-w-2xl text-sm xs:text-base leading-relaxed sm:text-lg opacity-90"
             style={{ color: 'var(--text-secondary)' }}
           >
             {summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#projects">
-              <MagicButton>
+          <div className="flex flex-col xs:flex-row xs:flex-wrap xs:items-center gap-3 pt-2">
+            <a href="#projects" className="w-full xs:w-auto">
+              <MagicButton className="w-full xs:w-auto">
                 <span>{labels.exploreProjects}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </MagicButton>
             </a>
 
-            <a href={cvUrl} download>
-              <Button variant="secondary" size="lg">
+            <a href={cvUrl} download className="w-full xs:w-auto">
+              <Button variant="secondary" size="lg" className="w-full xs:w-auto">
                 <Download className="h-4 w-4" style={{ color: 'var(--accent-secondary)' }} />
                 <span>{labels.downloadCv}</span>
               </Button>
             </a>
 
-            <a href="#contact">
-              <Button variant="outline" size="lg">
-                <Mail className="h-4 w-4" />
-                <span>{labels.contactMe}</span>
-              </Button>
-            </a>
+            <div className="flex items-center gap-2.5">
+              <a href="#contact" className="flex-1 xs:flex-initial">
+                <Button variant="outline" size="lg" className="w-full xs:w-auto">
+                  <Mail className="h-4 w-4" />
+                  <span>{labels.contactMe}</span>
+                </Button>
+              </a>
 
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              style={{
-                borderRadius: 'var(--radius-button)',
-                borderColor: 'var(--card-border)',
-                backgroundColor: 'color-mix(in srgb, var(--bg-surface) 38%, var(--bg-primary))',
-                color: 'var(--text-primary)',
-              }}
-              className="inline-flex h-12 w-12 items-center justify-center border hover:brightness-125 theme-transition"
-            >
-              <Github className="h-5 w-5" />
-            </a>
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  style={{
+                    borderRadius: 'var(--radius-button)',
+                    borderColor: 'var(--card-border)',
+                    backgroundColor: 'color-mix(in srgb, var(--bg-surface) 38%, var(--bg-primary))',
+                    color: 'var(--text-primary)',
+                  }}
+                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center border hover:brightness-125 theme-transition"
+                >
+                  <Github className="h-5 w-5" />
+                </a>
+              )}
+
+              {linkedinUrl && (
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  style={{
+                    borderRadius: 'var(--radius-button)',
+                    borderColor: 'var(--card-border)',
+                    backgroundColor: 'color-mix(in srgb, var(--bg-surface) 38%, var(--bg-primary))',
+                    color: 'var(--text-primary)',
+                  }}
+                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center border hover:brightness-125 theme-transition"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              )}
+            </div>
           </div>
         </motion.div>
 
@@ -180,7 +212,7 @@ export function HeroView({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
           style={{ perspective: 1000 }}
-          className="lg:col-span-5"
+          className="lg:col-span-5 min-w-0"
         >
           <motion.div
             onMouseMove={handleCardMouseMove}
@@ -201,7 +233,7 @@ export function HeroView({
               style={{ borderColor: 'var(--card-border)' }}
             >
               <div
-                className="flex items-center justify-between border-b px-5 py-3.5"
+                className="flex items-center justify-between border-b px-4 sm:px-5 py-3.5"
                 style={{
                   borderColor: 'var(--card-border)',
                   backgroundColor: 'color-mix(in srgb, var(--bg-primary) 75%, transparent)',
@@ -222,17 +254,17 @@ export function HeroView({
                   />
                 </div>
                 <span
-                  className="flex items-center gap-1.5 font-mono text-xs"
+                  className="flex items-center gap-1.5 font-mono text-[11px] sm:text-xs truncate"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} />
+                  <Terminal className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-secondary)' }} />
                   {labels.codeCardTitle}
                 </span>
               </div>
 
               <div
                 dir="ltr"
-                className="p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-left"
+                className="overflow-x-auto p-4 sm:p-6 font-mono text-[11px] xs:text-xs sm:text-sm leading-relaxed space-y-2 text-left"
               >
                 <p style={{ color: 'var(--text-secondary)' }}>{'{'}</p>
                 <p className="ps-4">
@@ -244,34 +276,36 @@ export function HeroView({
                 <p className="ps-4">
                   <span style={{ color: 'var(--accent-secondary)' }}>"focus"</span>
                   <span style={{ color: 'var(--text-secondary)' }}>: </span>
-                  <span style={{ color: 'var(--text-primary)' }}>"React.js &amp; Clean Architecture"</span>
+                  <span style={{ color: 'var(--text-primary)' }}>
+                    "{heroJson?.focus || 'React.js & Clean Architecture'}"
+                  </span>
                   <span style={{ color: 'var(--text-secondary)' }}>,</span>
                 </p>
                 <p className="ps-4">
                   <span style={{ color: 'var(--accent-secondary)' }}>"degree"</span>
                   <span style={{ color: 'var(--text-secondary)' }}>: </span>
-                  <span style={{ color: 'var(--text-primary)' }}>"Informatics Engineering"</span>
+                  <span style={{ color: 'var(--text-primary)' }}>
+                    "{heroJson?.degree || 'Informatics Engineering'}"
+                  </span>
                   <span style={{ color: 'var(--text-secondary)' }}>,</span>
                 </p>
                 <p className="ps-4">
                   <span style={{ color: 'var(--accent-secondary)' }}>"stack"</span>
                   <span style={{ color: 'var(--text-secondary)' }}>: [</span>
-                  <span style={{ color: 'var(--text-primary)' }}>
-                    "React", "Tailwind", "Next.js", "MongoDB"
-                  </span>
+                  <span style={{ color: 'var(--text-primary)' }}>{stackList}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>],</span>
                 </p>
                 <p className="ps-4">
                   <span style={{ color: 'var(--accent-secondary)' }}>"bilingual"</span>
                   <span style={{ color: 'var(--text-secondary)' }}>: [</span>
-                  <span style={{ color: 'var(--text-primary)' }}>"AR (RTL)", "EN (LTR)"</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{bilingualList}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>],</span>
                 </p>
                 <p className="ps-4">
                   <span style={{ color: 'var(--accent-secondary)' }}>"openToWork"</span>
                   <span style={{ color: 'var(--text-secondary)' }}>: </span>
                   <span className="font-semibold" style={{ color: 'var(--accent-secondary)' }}>
-                    true
+                    {String(heroJson?.openToWork !== false)}
                   </span>
                   <span
                     className="ms-1 inline-block h-4 w-2 align-middle animate-pulse"
@@ -282,7 +316,7 @@ export function HeroView({
               </div>
 
               <div
-                className="flex items-center justify-between border-t px-5 py-3 text-xs"
+                className="flex items-center justify-between border-t px-4 sm:px-5 py-3 text-xs"
                 style={{
                   borderColor: 'var(--card-border)',
                   backgroundColor: 'color-mix(in srgb, var(--bg-primary) 72%, transparent)',
@@ -292,15 +326,15 @@ export function HeroView({
                   className="flex items-center gap-1.5 font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  <Code2 className="h-4 w-4" style={{ color: 'var(--accent-secondary)' }} />
+                  <Code2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-secondary)' }} />
                   {labels.codeStackLabel}
                 </span>
                 <span
                   className="inline-flex items-center gap-1 font-semibold"
                   style={{ color: 'var(--accent-secondary)' }}
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Clean UI Craft
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  {heroJson?.craftBadge || 'Clean UI Craft'}
                 </span>
               </div>
             </div>
@@ -308,8 +342,8 @@ export function HeroView({
         </motion.div>
       </div>
 
-      <div className="mt-12">
-        <TechMarquee />
+      <div className="mt-10 sm:mt-12">
+        <TechMarquee skills={marqueeSkills} />
       </div>
 
       <div className="mt-6 hidden justify-center sm:flex">

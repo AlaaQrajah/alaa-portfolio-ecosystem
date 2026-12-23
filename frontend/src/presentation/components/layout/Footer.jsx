@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Phone } from 'lucide-react';
 
 export function Footer({
   name,
@@ -7,9 +7,19 @@ export function Footer({
   builtWithText,
   backToTopLabel,
   githubUrl,
+  linkedinUrl,
   email,
   whatsAppUrl,
 }) {
+  const socialLinks = [
+    ...(githubUrl ? [{ href: githubUrl, label: 'GitHub', Icon: Github, external: true }] : []),
+    ...(linkedinUrl
+      ? [{ href: linkedinUrl, label: 'LinkedIn', Icon: Linkedin, external: true }]
+      : []),
+    { href: `mailto:${email}`, label: 'Email', Icon: Mail, external: false },
+    { href: whatsAppUrl, label: 'WhatsApp', Icon: Phone, external: true },
+  ];
+
   return (
     <footer
       className="border-t backdrop-blur-lg theme-transition"
@@ -18,7 +28,7 @@ export function Footer({
         backgroundColor: 'color-mix(in srgb, var(--bg-primary) 82%, transparent)',
       }}
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl 2xl:max-w-[1400px] flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
         <div className="text-center sm:text-start">
           <p className="font-heading text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
             {name} — {title}
@@ -28,12 +38,8 @@ export function Footer({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          {[
-            { href: githubUrl, label: 'GitHub', Icon: Github, external: true },
-            { href: `mailto:${email}`, label: 'Email', Icon: Mail, external: false },
-            { href: whatsAppUrl, label: 'WhatsApp', Icon: Phone, external: true },
-          ].map(({ href, label, Icon, external }) => (
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {socialLinks.map(({ href, label, Icon, external }) => (
             <a
               key={label}
               href={href}

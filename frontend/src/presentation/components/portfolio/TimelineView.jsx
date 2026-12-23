@@ -24,12 +24,15 @@ export function TimelineView({
   labels,
 }) {
   return (
-    <section id="timeline" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-12">
+    <section
+      id="timeline"
+      className="mx-auto max-w-7xl 2xl:max-w-[1400px] px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
+    >
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end mb-12">
         <div className="max-w-2xl space-y-2">
           <Badge variant="indigo">{labels.eyebrow}</Badge>
           <h2
-            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            className="font-heading text-2xl xs:text-3xl font-extrabold sm:text-4xl"
             style={{ color: 'var(--text-primary)' }}
           >
             {labels.title}
@@ -50,7 +53,7 @@ export function TimelineView({
       <motion.div layout className="relative space-y-6">
         <div
           aria-hidden="true"
-          className="absolute top-2 bottom-2 start-5 w-0.5"
+          className="absolute top-2 bottom-2 start-4 xs:start-5 w-0.5"
           style={{
             background:
               'linear-gradient(180deg, var(--accent-secondary), var(--accent-primary), transparent)',
@@ -67,10 +70,10 @@ export function TimelineView({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="relative ps-14"
+                className="relative ps-11 xs:ps-14"
               >
                 <div
-                  className="absolute start-0 top-5 flex h-10 w-10 items-center justify-center border shadow-md theme-transition"
+                  className="absolute start-0 top-5 flex h-8 w-8 xs:h-10 xs:w-10 items-center justify-center border shadow-md theme-transition"
                   style={{
                     borderRadius: 'var(--radius-button)',
                     borderColor: 'var(--card-border)',

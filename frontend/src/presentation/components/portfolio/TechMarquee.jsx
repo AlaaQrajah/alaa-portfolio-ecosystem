@@ -1,32 +1,81 @@
-import { Code2, Cpu, Database, GitBranch, Layers, Sparkles } from 'lucide-react';
+import {
+  Atom,
+  Binary,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  FileCode2,
+  GitBranch,
+  Globe,
+  Grid,
+  Layers,
+  Layout,
+  Palette,
+  Server,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Table2,
+  Terminal,
+  Zap,
+} from 'lucide-react';
 
-const stackItems = [
-  { name: 'React.js', icon: Code2 },
-  { name: 'Next.js API', icon: Layers },
-  { name: 'Tailwind CSS', icon: Sparkles },
-  { name: 'MongoDB', icon: Database },
-  { name: 'Node.js', icon: Cpu },
-  { name: 'JavaScript ES6+', icon: Code2 },
-  { name: 'Framer Motion', icon: Sparkles },
-  { name: 'Zustand & React Query', icon: Layers },
-  { name: 'Git & GitHub', icon: GitBranch },
-  { name: 'Clean Architecture', icon: Layers },
+const iconMap = {
+  Atom,
+  Binary,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  FileCode2,
+  GitBranch,
+  Globe,
+  Grid,
+  Layers,
+  Layout,
+  Palette,
+  Server,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Table2,
+  Terminal,
+  Zap,
+};
+
+const fallbackStackItems = [
+  { name: 'React.js', icon: 'Code2' },
+  { name: 'Next.js API', icon: 'Layers' },
+  { name: 'Tailwind CSS', icon: 'Sparkles' },
+  { name: 'MongoDB', icon: 'Database' },
+  { name: 'Node.js', icon: 'Cpu' },
+  { name: 'JavaScript ES6+', icon: 'Code2' },
+  { name: 'Framer Motion', icon: 'Sparkles' },
+  { name: 'Zustand & React Query', icon: 'Layers' },
+  { name: 'Git & GitHub', icon: 'GitBranch' },
+  { name: 'Clean Architecture', icon: 'Layers' },
 ];
 
-export function TechMarquee() {
-  const repeated = [...stackItems, ...stackItems];
+export function TechMarquee({ skills = [] }) {
+  const sourceItems =
+    Array.isArray(skills) && skills.length > 0
+      ? skills.map((s) => ({ name: s.name, icon: s.icon || 'Code2' }))
+      : fallbackStackItems;
+
+  const repeated = [...sourceItems, ...sourceItems];
 
   return (
     <div
       dir="ltr"
-      className="marquee-wrapper relative mx-auto max-w-7xl overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+      className="marquee-wrapper relative mx-auto max-w-7xl 2xl:max-w-[1400px] overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
     >
       <div
         className="flex w-max animate-scroll gap-4 hover:[animation-play-state:paused]"
         style={{ '--animation-duration': '50s' }}
       >
         {repeated.map((item, idx) => {
-          const Icon = item.icon;
+          const Icon = iconMap[item.icon] || Code2;
           return (
             <div
               key={`${item.name}-${idx}`}

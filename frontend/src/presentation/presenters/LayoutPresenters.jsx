@@ -60,9 +60,14 @@ export function NavbarPresenter() {
     label: getNestedValue(t, link.key),
   }));
 
+  const dynamicBrand = {
+    ...t.brand,
+    name: resolveLocalizedText(profile?.name, lang) || t.brand.name,
+  };
+
   return (
     <Navbar
-      brand={t.brand}
+      brand={dynamicBrand}
       navItems={navItems}
       activeSection={activeSection}
       cvUrl={profile?.cvUrl || '/Alaa_Qrajah_CV.pdf'}
@@ -88,6 +93,7 @@ export function FooterPresenter() {
       builtWithText={t.footer.builtWith}
       backToTopLabel={t.footer.backToTop}
       githubUrl={profile?.github || 'https://github.com/AlaaQrajah'}
+      linkedinUrl={profile?.linkedin || ''}
       email={profile?.email || 'alaaqaraja2004@gmail.com'}
       whatsAppUrl={PhoneNumber.toWhatsAppUrlSafe(profile?.phone || '+31616671557')}
     />

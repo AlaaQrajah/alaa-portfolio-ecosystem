@@ -66,12 +66,32 @@ export const profileFormSchema = z.object({
   availabilityAr: z.string().trim().min(1, 'Arabic availability is required'),
   summaryEn: z.string().trim().min(1, 'English summary is required'),
   summaryAr: z.string().trim().min(1, 'Arabic summary is required'),
+  educationEn: z.string().trim().optional().default(''),
+  educationAr: z.string().trim().optional().default(''),
   email: z.string().trim().email('Valid email is required'),
   phone: z.string().trim().min(5, 'Phone is required'),
   github: z.string().trim().optional().default(''),
   linkedin: z.string().trim().optional().default(''),
   cvUrl: z.string().trim().optional().default('/Alaa_Qrajah_CV.pdf'),
   avatarUrl: z.string().trim().optional().default(''),
+  crispWebsiteId: z.string().trim().optional().default('04f9cc01-d113-43e4-b5bc-a1e11a139934'),
+  heroFocus: z.string().trim().optional().default('React.js & Clean Architecture'),
+  heroDegree: z.string().trim().optional().default('Informatics Engineering'),
+  heroStackText: z.string().trim().optional().default('React, Tailwind, Next.js, MongoDB'),
+  heroBilingualText: z.string().trim().optional().default('AR (RTL), EN (LTR)'),
+  heroCraftBadge: z.string().trim().optional().default('Clean UI Craft'),
+  heroOpenToWork: z.boolean().optional().default(true),
+  languages: z
+    .array(
+      z.object({
+        nameEn: z.string().trim().min(1, 'Required'),
+        nameAr: z.string().trim().min(1, 'مطلوب'),
+        levelEn: z.string().trim().min(1, 'Required'),
+        levelAr: z.string().trim().min(1, 'مطلوب'),
+      })
+    )
+    .optional()
+    .default([]),
   yearsExperience: z.coerce.number().min(0).default(2),
   projectsCount: z.coerce.number().min(0).default(12),
   certificationsCount: z.coerce.number().min(0).default(4),

@@ -7,6 +7,7 @@ import Button from '../ui/Button.jsx';
 import ProjectModal from './ProjectModal.jsx';
 import ProjectMockupBanner from './ProjectMockupBanner.jsx';
 import PinCard3D from '../ui/effects/PinCard3D.jsx';
+import { getDynamicResponsiveGridClass } from '../../lib/utils.js';
 
 export function ProjectsGalleryView({
   projects = [],
@@ -21,12 +22,15 @@ export function ProjectsGalleryView({
   labels,
 }) {
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <section
+      id="projects"
+      className="mx-auto max-w-7xl 2xl:max-w-[1400px] px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
+    >
+      <div className="mb-10 flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
         <div className="max-w-2xl space-y-2">
           <Badge variant="cyan">{labels.eyebrow}</Badge>
           <h2
-            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            className="font-heading text-2xl xs:text-3xl font-extrabold sm:text-4xl"
             style={{ color: 'var(--text-primary)' }}
           >
             {labels.title}
@@ -71,7 +75,10 @@ export function ProjectsGalleryView({
           {labels.empty}
         </Card>
       ) : (
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          layout
+          className={`grid gap-6 ${getDynamicResponsiveGridClass(projects.length)}`}
+        >
           <AnimatePresence mode="popLayout">
             {projects.map((project, idx) => (
               <motion.div

@@ -23,6 +23,23 @@ import ContactView from '../components/portfolio/ContactView.jsx';
 export function HeroPresenter() {
   const { lang, t } = useDirection();
   const { data: profile } = useProfile();
+  const { data: skills = [] } = useSkills();
+
+  const heroJson = {
+    focus: profile?.heroJson?.focus || 'React.js & Clean Architecture',
+    degree: profile?.heroJson?.degree || 'Informatics Engineering',
+    stack:
+      profile?.heroJson?.stack?.length > 0
+        ? profile.heroJson.stack
+        : ['React', 'Tailwind', 'Next.js', 'MongoDB'],
+    bilingual:
+      profile?.heroJson?.bilingual?.length > 0
+        ? profile.heroJson.bilingual
+        : ['AR (RTL)', 'EN (LTR)'],
+    craftBadge: profile?.heroJson?.craftBadge || 'Clean UI Craft',
+    openToWork:
+      profile?.heroJson?.openToWork !== undefined ? Boolean(profile.heroJson.openToWork) : true,
+  };
 
   return (
     <HeroView
@@ -35,6 +52,9 @@ export function HeroPresenter() {
       cvUrl={profile?.cvUrl || '/Alaa_Qrajah_CV.pdf'}
       avatarUrl={profile?.avatarUrl || ''}
       githubUrl={profile?.github || 'https://github.com/AlaaQrajah'}
+      linkedinUrl={profile?.linkedin || ''}
+      heroJson={heroJson}
+      marqueeSkills={skills}
       labels={t.hero}
     />
   );
@@ -51,10 +71,27 @@ export function AboutPresenter() {
     { label: t.about.stats.commitment, value: `${profile?.stats?.satisfactionRate ?? 100}%` },
   ];
 
+  const defaultLanguages = [
+    { name: t.about.arabicLabel, level: t.about.arabicLevel },
+    { name: t.about.englishLabel, level: t.about.englishLevel },
+  ];
+
+  const languages =
+    Array.isArray(profile?.languages) && profile.languages.length > 0
+      ? profile.languages.map((item) => ({
+          name: lang === 'ar' ? item.nameAr || item.nameEn : item.nameEn || item.nameAr,
+          level: lang === 'ar' ? item.levelAr || item.levelEn : item.levelEn || item.levelAr,
+        }))
+      : defaultLanguages;
+
+  const education = resolveLocalizedText(profile?.education, lang) || t.about.educationDesc;
+
   return (
     <AboutBentoView
       summary={resolveLocalizedText(profile?.summary, lang)}
       location={resolveLocalizedText(profile?.location, lang)}
+      education={education}
+      languages={languages}
       stats={stats}
       labels={t.about}
     />
@@ -205,14 +242,36 @@ export function ContactPresenter() {
       value: resolveLocalizedText(profile?.location, lang),
       copyable: false,
     },
-    {
-      kind: 'github',
-      label: t.contact.githubLabel,
-      value: 'github.com/AlaaQrajah',
-      href: profile?.github || 'https://github.com/AlaaQrajah',
-      copyable: false,
-    },
+    ...(profile?.github
+      ? [
+          {
+            kind: 'github',
+            label: t.contact.githubLabel,
+            value: profile.github.replace(/^https?:\/\/(www\.)?/, ''),
+            href: profile.github,
+            copyable: false,
+          },
+        ]
+      : []),
+    ...(profile?.linkedin
+      ? [
+          {
+            kind: 'linkedin',
+            label: 'LinkedIn',
+            value: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
+            href: profile.linkedin,
+            copyable: false,
+          },
+        ]
+      : []),
   ];
+
+  const handleOpenLiveChat = () => {
+    const res = openCrispChat(profile?.crispWebsiteId);
+    if (res?.blocked) {
+      toast.info(t.contact.liveChatBlocked || t.contact.form.error);
+    }
+  };
 
   const handleCopy = async (text) => {
     try {
@@ -238,7 +297,7 @@ export function ContactPresenter() {
     <ContactView
       contactCards={contactCards}
       onCopy={handleCopy}
-      onOpenLiveChat={openCrispChat}
+      onOpenLiveChat={handleOpenLiveChat}
       onSubmitMessage={handleSubmitMessage}
       isSubmitting={sendMutation.isPending}
       labels={t.contact}

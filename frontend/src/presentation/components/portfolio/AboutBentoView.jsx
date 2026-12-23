@@ -7,27 +7,41 @@ import { Globe } from '../ui/effects/Globe3D.jsx';
 
 const statIcons = [Briefcase, Code, Award, GraduationCap];
 
-export function AboutBentoView({ summary, location, stats = [], labels }) {
+export function AboutBentoView({
+  summary,
+  location,
+  education,
+  languages = [],
+  stats = [],
+  labels,
+}) {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="mx-auto max-w-7xl 2xl:max-w-[1400px] px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
+    >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.45 }}
-        className="mb-10 max-w-2xl space-y-2"
+        className="mb-8 sm:mb-10 max-w-2xl space-y-2"
       >
         <Badge variant="indigo">{labels.eyebrow}</Badge>
         <h2
-          className="font-heading text-3xl font-extrabold sm:text-4xl"
+          className="font-heading text-2xl xs:text-3xl font-extrabold sm:text-4xl"
           style={{ color: 'var(--text-primary)' }}
         >
           {labels.title}
         </h2>
       </motion.div>
 
-      <div className="grid gap-6 md:grid-cols-12">
-        <Card hoverable revealOnHover className="md:col-span-7 flex flex-col justify-between space-y-6">
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
+        <Card
+          hoverable
+          revealOnHover
+          className="lg:col-span-7 flex flex-col justify-between space-y-6"
+        >
           <div className="space-y-3">
             <div
               className="inline-flex h-11 w-11 items-center justify-center"
@@ -50,7 +64,7 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 pt-2">
             {stats.map((item, idx) => {
               const Icon = statIcons[idx % statIcons.length];
               return (
@@ -79,17 +93,20 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
           </div>
         </Card>
 
-        <div className="md:col-span-5 grid gap-6">
+        <div className="lg:col-span-5 grid gap-6 grid-cols-1">
           <Card hoverable revealOnHover className="relative overflow-hidden space-y-4">
             <div className="relative z-10 flex items-start justify-between gap-4">
-              <div className="space-y-1 max-w-[78%]">
+              <div className="space-y-1 max-w-[82%] sm:max-w-[78%]">
                 <p
                   className="text-xs font-semibold uppercase tracking-wider"
                   style={{ color: 'var(--accent-secondary)' }}
                 >
                   {labels.locationTitle}
                 </p>
-                <p className="font-heading text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                <p
+                  className="font-heading text-base sm:text-lg font-bold"
+                  style={{ color: 'var(--text-primary)' }}
+                >
                   {location}
                 </p>
               </div>
@@ -106,7 +123,7 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
             </div>
 
             <div
-              className="relative z-10 border-t pt-3 max-w-[68%] sm:max-w-[64%]"
+              className="relative z-10 border-t pt-3 max-w-full xs:max-w-[66%] sm:max-w-[64%]"
               style={{ borderColor: 'var(--card-border)' }}
             >
               <p
@@ -116,14 +133,14 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
                 {labels.educationTitle}
               </p>
               <p className="mt-1 text-sm opacity-90" style={{ color: 'var(--text-secondary)' }}>
-                {labels.educationDesc}
+                {education || labels.educationDesc}
               </p>
             </div>
 
-            {/* Horizon 3D Rotating Globe anchored cleanly in corner (interactive drag + auto-rotate) */}
+            {/* Horizon 3D Rotating Globe */}
             <div
               data-spotlight="true"
-              className="pointer-events-auto absolute -bottom-24 -end-14 z-0 opacity-90 [mask-image:radial-gradient(circle_at_center,black_55%,transparent_95%)]"
+              className="pointer-events-auto absolute -bottom-28 -end-16 xs:-bottom-24 xs:-end-14 z-0 opacity-35 xs:opacity-85 sm:opacity-90 [mask-image:radial-gradient(circle_at_center,black_55%,transparent_95%)]"
             >
               <Globe size={270} speed={0.008} />
             </div>
@@ -136,19 +153,20 @@ export function AboutBentoView({ summary, location, stats = [], labels }) {
               </h3>
               <Globe2 className="h-5 w-5" style={{ color: 'var(--accent-secondary)' }} />
             </div>
-            <div className="space-y-3">
-              <div className="theme-surface-soft flex items-center justify-between px-4 py-2.5">
-                <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {labels.arabicLabel}
-                </span>
-                <Badge variant="emerald">{labels.arabicLevel}</Badge>
-              </div>
-              <div className="theme-surface-soft flex items-center justify-between px-4 py-2.5">
-                <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {labels.englishLabel}
-                </span>
-                <Badge variant="cyan">{labels.englishLevel}</Badge>
-              </div>
+            <div className="grid gap-3 grid-cols-1 xs:grid-cols-2 lg:grid-cols-1">
+              {languages.map((langItem, idx) => (
+                <div
+                  key={`${langItem.name}-${idx}`}
+                  className="theme-surface-soft flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
+                >
+                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                    {langItem.name}
+                  </span>
+                  <Badge variant={idx % 2 === 0 ? 'emerald' : 'cyan'} className="text-[11px]">
+                    {langItem.level}
+                  </Badge>
+                </div>
+              ))}
             </div>
           </Card>
         </div>

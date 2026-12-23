@@ -117,6 +117,7 @@ export const translations = {
       liveChatTitle: 'Instant Live Chat',
       liveChatSub: 'Prefer real-time messaging? Chat with me directly right now.',
       liveChatBtn: 'Start Live Chat',
+      liveChatBlocked: 'Live chat widget is blocked by browser privacy tools — please use the contact form or WhatsApp.',
       form: {
         name: 'Your Name',
         namePlaceholder: 'e.g. Sarah Ahmed',
@@ -375,6 +376,7 @@ export const translations = {
       liveChatTitle: 'محادثة فورية مباشرة',
       liveChatSub: 'تفضل التواصل السريع؟ ابدأ محادثة مباشرة معي الآن.',
       liveChatBtn: 'بدء المحادثة المباشرة',
+      liveChatBlocked: 'المتصفح يحظر أداة الدردشة الفورية حالياً — يمكنك استخدام نموذج التواصل أو واتساب.',
       form: {
         name: 'الاسم الكامل',
         namePlaceholder: 'مثال: أحمد محمد',

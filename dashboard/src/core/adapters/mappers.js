@@ -128,6 +128,20 @@ export function mapFormDtoToExperiencePayload(values) {
 
 export function mapProfileToFormDto(profile) {
   if (!profile) return {};
+  const defaultLangs = [
+    {
+      nameEn: 'Arabic',
+      nameAr: 'العربية',
+      levelEn: 'Native / Mother Tongue',
+      levelAr: 'اللغة الأم',
+    },
+    {
+      nameEn: 'English',
+      nameAr: 'الإنجليزية',
+      levelEn: 'Professional Working (Good)',
+      levelAr: 'جيد جداً — تواصل تقني احترافي',
+    },
+  ];
   return {
     nameEn: profile.name?.en || '',
     nameAr: profile.name?.ar || '',
@@ -139,12 +153,31 @@ export function mapProfileToFormDto(profile) {
     availabilityAr: profile.availability?.ar || '',
     summaryEn: profile.summary?.en || '',
     summaryAr: profile.summary?.ar || '',
+    educationEn:
+      profile.education?.en ||
+      '3rd Year Informatics Engineering Student — Free University of Aleppo',
+    educationAr:
+      profile.education?.ar || 'طالب هندسة معلوماتية (السنة الثالثة) — جامعة حلب الحرة',
     email: profile.email || '',
     phone: profile.phone || '',
     github: profile.github || '',
     linkedin: profile.linkedin || '',
     cvUrl: profile.cvUrl || '/Alaa_Qrajah_CV.pdf',
     avatarUrl: profile.avatarUrl || '',
+    crispWebsiteId: profile.crispWebsiteId || '04f9cc01-d113-43e4-b5bc-a1e11a139934',
+    heroFocus: profile.heroJson?.focus || 'React.js & Clean Architecture',
+    heroDegree: profile.heroJson?.degree || 'Informatics Engineering',
+    heroStackText: (
+      profile.heroJson?.stack || ['React', 'Tailwind', 'Next.js', 'MongoDB']
+    ).join(', '),
+    heroBilingualText: (profile.heroJson?.bilingual || ['AR (RTL)', 'EN (LTR)']).join(', '),
+    heroCraftBadge: profile.heroJson?.craftBadge || 'Clean UI Craft',
+    heroOpenToWork:
+      profile.heroJson?.openToWork !== undefined ? Boolean(profile.heroJson.openToWork) : true,
+    languages:
+      Array.isArray(profile.languages) && profile.languages.length > 0
+        ? profile.languages
+        : defaultLangs,
     yearsExperience: profile.stats?.yearsExperience ?? 2,
     projectsCount: profile.stats?.projectsCount ?? 12,
     certificationsCount: profile.stats?.certificationsCount ?? 4,
@@ -159,12 +192,29 @@ export function mapFormDtoToProfilePayload(values) {
     location: { en: values.locationEn, ar: values.locationAr },
     availability: { en: values.availabilityEn, ar: values.availabilityAr },
     summary: { en: values.summaryEn, ar: values.summaryAr },
+    education: { en: values.educationEn || '', ar: values.educationAr || '' },
     email: values.email,
     phone: values.phone,
     github: values.github,
     linkedin: values.linkedin,
     cvUrl: values.cvUrl,
     avatarUrl: values.avatarUrl,
+    crispWebsiteId: values.crispWebsiteId,
+    heroJson: {
+      focus: values.heroFocus || 'React.js & Clean Architecture',
+      degree: values.heroDegree || 'Informatics Engineering',
+      stack: (values.heroStackText || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      bilingual: (values.heroBilingualText || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      craftBadge: values.heroCraftBadge || 'Clean UI Craft',
+      openToWork: Boolean(values.heroOpenToWork),
+    },
+    languages: (values.languages || []).filter((l) => l?.nameEn && l?.nameAr),
     stats: {
       yearsExperience: values.yearsExperience,
       projectsCount: values.projectsCount,

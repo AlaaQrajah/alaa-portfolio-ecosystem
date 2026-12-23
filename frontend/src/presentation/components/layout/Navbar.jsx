@@ -51,10 +51,10 @@ export function Navbar({
         {skipToContentLabel}
       </a>
 
-      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#hero" className="flex items-center gap-3 group">
+      <div className="mx-auto flex min-h-[4.25rem] max-w-7xl 2xl:max-w-[1400px] items-center justify-between gap-2 sm:gap-4 px-3 xs:px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#hero" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
           <div
-            className="flex h-10 w-10 items-center justify-center font-mono text-sm font-extrabold shadow-lg group-hover:scale-105 theme-transition"
+            className="flex h-9 w-9 xs:h-10 xs:w-10 shrink-0 items-center justify-center font-mono text-xs xs:text-sm font-extrabold shadow-lg group-hover:scale-105 theme-transition"
             style={{
               borderRadius: 'var(--radius-button)',
               background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
@@ -64,11 +64,11 @@ export function Navbar({
           >
             {brand.short}
           </div>
-          <div className="leading-tight">
-            <p className="font-heading text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+          <div className="leading-tight min-w-0">
+            <p className="font-heading text-xs xs:text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
               {brand.name}
             </p>
-            <p className="text-[11px] font-medium" style={{ color: 'var(--accent-secondary)' }}>
+            <p className="hidden xs:block text-[11px] font-medium truncate" style={{ color: 'var(--accent-secondary)' }}>
               {brand.role}
             </p>
           </div>
@@ -108,7 +108,7 @@ export function Navbar({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 xs:gap-2 shrink-0">
           <LanguageToggle lang={lang} onToggle={onToggleLang} />
           <ThemeToggle />
           <NavbarThemeTrigger />

@@ -25,6 +25,7 @@ import AnimatedTabs from '../ui/AnimatedTabs.jsx';
 import Badge from '../ui/Badge.jsx';
 import Card from '../ui/Card.jsx';
 import Meteors from '../ui/effects/Meteors.jsx';
+import { getDynamicResponsiveGridClass } from '../../lib/utils.js';
 
 const skillIconMap = {
   Atom,
@@ -57,14 +58,14 @@ export function SkillsView({
   labels,
 }) {
   return (
-    <section id="skills" className="relative overflow-hidden py-20">
+    <section id="skills" className="relative overflow-hidden py-16 sm:py-20">
       <Meteors number={24} />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
+      <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end mb-10">
         <div className="max-w-2xl space-y-2">
           <Badge variant="cyan">{labels.eyebrow}</Badge>
           <h2
-            className="font-heading text-3xl font-extrabold sm:text-4xl"
+            className="font-heading text-2xl xs:text-3xl font-extrabold sm:text-4xl"
             style={{ color: 'var(--text-primary)' }}
           >
             {labels.title}
@@ -82,7 +83,10 @@ export function SkillsView({
         />
       </div>
 
-      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div
+        layout
+        className={`grid gap-4 ${getDynamicResponsiveGridClass(skills.length)}`}
+      >
         <AnimatePresence mode="popLayout">
           {skills.map((skill, idx) => {
             const IconComponent = skillIconMap[skill.icon] || Code2;

@@ -114,7 +114,7 @@ export function DashboardOverviewView({
       </MovingBorderContainer>
 
       {/* Animated KPI Cards with CanvasReveal & CountUpStat */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 grid-cols-1 xs:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
         {kpis.map((kpi, idx) => {
           const Icon = kpiIcons[idx % kpiIcons.length];
           return (

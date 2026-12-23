@@ -7,19 +7,25 @@ import {
   setCrispLocale,
   setCrispTheme,
   useAppStore,
+  useProfile,
 } from '../../../core/index.js';
 import { useDirection } from '../../presenters/useDirection.js';
 
 /**
  * Reusable Common Crisp Live Chat Widget Component.
- * Invoke anywhere as <CrispChat /> or <CrispChat websiteId="..." />.
+ * Reads optional websiteId from Dashboard Profile settings or env fallback.
  */
 export function CrispChat({ websiteId }) {
   const { lang } = useDirection();
   const theme = useAppStore((s) => s.theme);
   const mode = useAppStore((s) => s.mode);
+  const { data: profile } = useProfile();
+
   const resolvedId =
-    websiteId || import.meta.env.VITE_CRISP_WEBSITE_ID || DEFAULT_CRISP_WEBSITE_ID;
+    websiteId ||
+    profile?.crispWebsiteId ||
+    import.meta.env.VITE_CRISP_WEBSITE_ID ||
+    DEFAULT_CRISP_WEBSITE_ID;
 
   useEffect(() => {
     initCrispChat(resolvedId, lang);

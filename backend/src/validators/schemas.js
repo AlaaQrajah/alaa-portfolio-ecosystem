@@ -24,12 +24,34 @@ export const profileSchema = z.object({
   location: bilingualRequired,
   availability: bilingualRequired,
   summary: bilingualRequired,
+  education: bilingualOptional,
   email: z.string().trim().email('Valid email is required'),
   phone: z.string().trim().min(5, 'Phone number is required'),
   github: z.string().trim().optional().default(''),
   linkedin: z.string().trim().optional().default(''),
   cvUrl: z.string().trim().optional().default('/Alaa_Qrajah_CV.pdf'),
   avatarUrl: z.string().trim().optional().default(''),
+  crispWebsiteId: z.string().trim().optional().default('04f9cc01-d113-43e4-b5bc-a1e11a139934'),
+  heroJson: z
+    .object({
+      focus: z.string().trim().optional().default('React.js & Clean Architecture'),
+      degree: z.string().trim().optional().default('Informatics Engineering'),
+      stack: z.array(z.string().trim().min(1)).optional().default(['React', 'Tailwind', 'Next.js', 'MongoDB']),
+      bilingual: z.array(z.string().trim().min(1)).optional().default(['AR (RTL)', 'EN (LTR)']),
+      craftBadge: z.string().trim().optional().default('Clean UI Craft'),
+      openToWork: z.boolean().optional().default(true),
+    })
+    .optional(),
+  languages: z
+    .array(
+      z.object({
+        nameEn: z.string().trim().min(1),
+        nameAr: z.string().trim().min(1),
+        levelEn: z.string().trim().min(1),
+        levelAr: z.string().trim().min(1),
+      })
+    )
+    .optional(),
   stats: z
     .object({
       yearsExperience: z.coerce.number().min(0).default(2),

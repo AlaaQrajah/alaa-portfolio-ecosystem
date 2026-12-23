@@ -27,6 +27,33 @@ export const fallbackCvData = {
     linkedin: 'https://www.linkedin.com/in/alaa-qrajah',
     cvUrl: '/Alaa_Qrajah_CV.pdf',
     avatarUrl: '',
+    crispWebsiteId: '04f9cc01-d113-43e4-b5bc-a1e11a139934',
+    education: {
+      en: '3rd Year Informatics Engineering Student — Free University of Aleppo',
+      ar: 'طالب هندسة معلوماتية (السنة الثالثة) — جامعة حلب الحرة',
+    },
+    heroJson: {
+      focus: 'React.js & Clean Architecture',
+      degree: 'Informatics Engineering',
+      stack: ['React', 'Tailwind', 'Next.js', 'MongoDB'],
+      bilingual: ['AR (RTL)', 'EN (LTR)'],
+      craftBadge: 'Clean UI Craft',
+      openToWork: true,
+    },
+    languages: [
+      {
+        nameEn: 'Arabic',
+        nameAr: 'العربية',
+        levelEn: 'Native / Mother Tongue',
+        levelAr: 'اللغة الأم',
+      },
+      {
+        nameEn: 'English',
+        nameAr: 'الإنجليزية',
+        levelEn: 'Professional Working (Good)',
+        levelAr: 'جيد جداً — تواصل تقني احترافي',
+      },
+    ],
     stats: {
       yearsExperience: 2,
       projectsCount: 12,
